@@ -13,6 +13,9 @@ the home page's data lists only what it shows; `updated` in content/team.ts is t
 optical size 72 and weight 400 (the only cut used): 279 KB became 45 KB. A new weight or
 optical size needs a new file.
 
+Published on 2027-01-01 on Mustafa's word, with the missed phone budgets accepted (84-89 against 90;
+LCP about 4 s against 2.5 s). The site it replaces scored 38. Rollback: 7ef5ebe.
+
 Open, for the owner: the phone number in Hamad's CV differs from the site; the Instagram,
 GitHub, portfolio and NexaFlow links were supplied by Mustafa and not confirmed by each member.
 
