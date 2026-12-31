@@ -46,7 +46,10 @@ export function Contact() {
             <div>
               <dt className="text-[14px] text-star/60">{copy.emailTerm}</dt>
               <dd className="text-[17px] text-star">
-                <a href={`mailto:${email}`} className="inline-flex min-h-11 items-center break-all hover:underline">
+                <a
+                  href={`mailto:${email}`}
+                  className="inline-flex min-h-11 items-center break-all hover:underline"
+                >
                   {email}
                 </a>
               </dd>
@@ -54,7 +57,10 @@ export function Contact() {
             <div>
               <dt className="text-[14px] text-star/60">{copy.phoneTerm}</dt>
               <dd className="text-[17px] text-star tabular-nums">
-                <a href={`tel:+${whatsapp}`} className="inline-flex min-h-11 items-center hover:underline">
+                <a
+                  href={`tel:+${whatsapp}`}
+                  className="inline-flex min-h-11 items-center hover:underline"
+                >
                   {phone}
                 </a>
               </dd>
