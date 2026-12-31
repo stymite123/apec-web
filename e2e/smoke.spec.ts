@@ -172,6 +172,86 @@ test("the pause choice for the portrait is remembered", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Play the portrait" })).toBeVisible();
 });
 
+test("with reduced motion the portrait stays a still and no video is fetched", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "reduced-motion", "the others play the portrait");
+  const videos: string[] = [];
+  page.on("request", (r) => r.url().endsWith(".mp4") && videos.push(r.url()));
+  await page.goto("/team/mustafa-ishaq");
+  await page.waitForTimeout(1500);
+  await expect(page.getByRole("button", { name: "Play the portrait" })).toBeVisible();
+  expect(videos).toEqual([]);
+});
+
+test("on a member's page the menu's Contact goes to that person", async ({ page }, testInfo) => {
+  await page.goto("/team/hamad-alam");
+  if (testInfo.project.name === "mobile-390") {
+    await page.getByRole("button", { name: "Open menu" }).click();
+    await page
+      .getByRole("navigation", { name: "Mobile" })
+      .getByRole("link", { name: "Contact" })
+      .click();
+  } else {
+    await page.locator("#site-header").getByRole("link", { name: "Contact" }).click();
+  }
+  await expect(page).toHaveURL(/\/team\/hamad-alam#contact$/);
+  await expect(page.locator("article #contact")).toBeInViewport();
+});
+
+test("the phone menu opens and jumps to a section", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile-390", "the menu button is phone only");
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  await page
+    .getByRole("navigation", { name: "Mobile" })
+    .getByRole("link", { name: "Services" })
+    .click();
+  await expect(page.locator("#services")).toBeInViewport();
+});
+
+test("links from the old site still arrive", async ({ page, request }) => {
+  await page.goto("/#portfolio-hamad-alam");
+  await expect(page).toHaveURL(/\/team\/hamad-alam$/);
+  const old = await request.get("/home.html", { maxRedirects: 0 });
+  expect(old.status()).toBe(308);
+  expect(old.headers().location).toBe("/");
+});
+
+test("without WebGL the opening is one still screen", async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto("/");
+  const reduced = await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+  test.skip(reduced, "already a still screen");
+  await page.mouse.wheel(0, 60);
+  await expect(page.locator("[data-intro][data-still]")).toBeAttached();
+  const box = await page.locator("[data-intro]").boundingBox();
+  expect(box!.height).toBeLessThan(page.viewportSize()!.height * 1.2);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
+test("without scripts every step can be read and nothing is an empty scroll", async ({
+  browser,
+}, testInfo) => {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: testInfo.project.use.viewport,
+    baseURL: testInfo.project.use.baseURL,
+  });
+  const page = await context.newPage();
+  await page.goto("/");
+  const height = page.viewportSize()!.height;
+  expect((await page.locator("[data-intro]").boundingBox())!.height).toBeLessThan(height * 1.2);
+  await page.locator("#process").scrollIntoViewIfNeeded();
+  const tops = await page
+    .locator("#process [data-step]")
+    .evaluateAll((items) => items.map((el) => Math.round(el.getBoundingClientRect().top)));
+  expect(new Set(tops).size).toBe(4);
+  await context.close();
+});
+
 test("a CV downloads under the person's name", async ({ page }) => {
   await page.goto("/team/hamad-alam");
   const [download] = await Promise.all([

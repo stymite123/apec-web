@@ -120,11 +120,13 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
         <div className="relative z-10 container-site">
           <h1
             className={cn(
-              "type-serif leading-[0.86] text-star",
+              "type-serif text-star",
               // Long first names step down so they never reach the face.
               words.some((word) => word.length > 7)
                 ? "text-[clamp(4rem,min(9vw,17svh),9.5rem)]"
                 : "text-[clamp(4rem,min(11.5vw,21svh),12rem)]",
+              // After the size: a later text size would cancel it.
+              "leading-[0.86]",
             )}
           >
             {words.slice(0, -1).join(" ")} <span className="block">{words.at(-1)}</span>

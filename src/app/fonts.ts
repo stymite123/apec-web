@@ -1,4 +1,5 @@
-import { Archivo, JetBrains_Mono, Newsreader } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 
 /**
  * Combined system (DECISIONS 2026-10-15, Field + Climb):
@@ -7,11 +8,15 @@ import { Archivo, JetBrains_Mono, Newsreader } from "next/font/google";
  * - Archivo (Climb) for everything read or operated: nav, buttons, body, captions.
  * - JetBrains Mono only inside demonstrations that show real code or logs.
  */
-export const newsreader = Newsreader({
+export const newsreader = localFont({
   variable: "--font-newsreader",
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  subsets: ["latin"],
+  // Google's latin files pinned to the one cut the site uses (optical size 72, weight 400):
+  // the same outlines at a fraction of the size, and they hold up the first paint on phones.
+  src: [
+    { path: "./fonts/newsreader-72-regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/newsreader-72-italic.woff2", weight: "400", style: "italic" },
+  ],
+  adjustFontFallback: "Times New Roman",
   display: "swap",
 });
 

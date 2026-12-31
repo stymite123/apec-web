@@ -33,6 +33,7 @@ export const team = teamSchema
   .parse([
     {
       slug: "muhammad-huzaifa",
+      updated: "2026-12-31",
       order: 1,
       name: "Muhammad Huzaifa",
       callName: "Huzaifa",
@@ -121,6 +122,7 @@ export const team = teamSchema
     },
     {
       slug: "mustafa-ishaq",
+      updated: "2026-12-31",
       order: 2,
       name: "Mustafa Ishaq",
       role: "AI Engineer & Automation Expert",
@@ -242,6 +244,7 @@ export const team = teamSchema
     },
     {
       slug: "hamad-alam",
+      updated: "2026-12-31",
       order: 3,
       name: "Hamad Alam",
       role: "Web Developer",
@@ -370,6 +373,7 @@ export const team = teamSchema
     },
     {
       slug: "mian-faizyab",
+      updated: "2026-12-31",
       order: 4,
       name: "Mian Faizyab",
       callName: "Faizyab",
@@ -450,6 +454,7 @@ export const team = teamSchema
     },
     {
       slug: "abdur-rahman",
+      updated: "2026-12-31",
       order: 5,
       name: "Abdur Rahman",
       callName: "Abdur Rahman",

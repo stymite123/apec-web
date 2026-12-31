@@ -9,13 +9,15 @@ const nextConfig: NextConfig = {
   },
   /** Short links for bios and business cards: apecdigital.tech/mustafa. */
   async redirects() {
-    return Object.entries({
+    const short = Object.entries({
       mustafa: "mustafa-ishaq",
       huzaifa: "muhammad-huzaifa",
       hamad: "hamad-alam",
       faizyab: "mian-faizyab",
       abdurrahman: "abdur-rahman",
     }).map(([from, to]) => ({ source: `/${from}`, destination: `/team/${to}`, permanent: true }));
+    // The home page's address before the rebuild.
+    return [...short, { source: "/home.html", destination: "/", permanent: true }];
   },
   /**
    * Everything under /a/ is content-addressed (the filename is a hash of the bytes),

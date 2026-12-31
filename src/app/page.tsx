@@ -8,7 +8,14 @@ import { Services } from "@/components/sections/Services";
 import { TeamSection } from "@/components/sections/TeamSection";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { site } from "@/content/site";
+import { team } from "@/content/team";
 import { homeGraph } from "@/lib/structured-data";
+
+/** Links shared before the rebuild (/#portfolio-hamad-alam) open that person's page. */
+const OLD_LINKS = `var m=/^#portfolio-(${team.map((m) => m.slug).join("|")})$/.exec(location.hash);if(m)location.replace("/team/"+m[1])`;
+
+/** Without scripts nothing drives the pinned scenes, so they take their resting height. */
+const NO_SCRIPT = `.intro,#${site.sections.process.id} [data-track]{height:auto}.intro-manifesto,.intro-dawn{display:none}`;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -19,6 +26,10 @@ export default function Home() {
   const { questions } = site.sections;
   return (
     <>
+      <script dangerouslySetInnerHTML={{ __html: OLD_LINKS }} />
+      <noscript>
+        <style>{NO_SCRIPT}</style>
+      </noscript>
       <JsonLd data={homeGraph()} />
       <Intro />
       <TeamSection />

@@ -56,6 +56,8 @@ const ventureSchema = z.object({
 
 export const teamMemberSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  /** The day this person's text last changed; search engines read it as the page's date. */
+  updated: z.iso.date(),
   order: z.literal([1, 2, 3, 4, 5]),
   name: nonEmpty,
   /** Name used in "Work with {name}"; defaults to the first word of `name`. */

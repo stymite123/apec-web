@@ -50,7 +50,7 @@ export function SocialLinks({ member, className }: { member: Member; className?:
           <a
             href={social.url}
             target="_blank"
-            rel="me noopener noreferrer"
+            rel="noopener noreferrer"
             aria-label={`${name} on ${socialName[social.platform]}`}
             className={button}
           >

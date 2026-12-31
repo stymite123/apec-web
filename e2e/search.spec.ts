@@ -39,7 +39,9 @@ for (const member of team) {
     expect(html).toContain(member.seo.description);
     expect(descriptions.has(member.seo.description)).toBe(false);
     descriptions.add(member.seo.description);
-    expect(html).toMatch(new RegExp(`rel="canonical" href="https://[^"]+/team/${member.slug}"`));
+    expect(html).toMatch(
+      new RegExp(`rel="canonical" href="https://apecdigital\\.tech/team/${member.slug}"`),
+    );
     expect(html).not.toMatch(/<meta name="robots" content="[^"]*noindex/);
 
     const graphs = jsonLd(html);
@@ -59,6 +61,21 @@ for (const member of team) {
       expect(text).toContain(a.slice(0, 40).replace(/&/g, "&amp;"));
   });
 }
+
+test("the home page names the real site and only what it shows of each person", async ({
+  request,
+}) => {
+  const html = await (await request.get("/")).text();
+  expect(html).toMatch(/rel="canonical" href="https:\/\/apecdigital\.tech\/?"/);
+  for (const path of ["/", "/sitemap.xml", "/robots.txt", "/llms.txt"])
+    expect(await (await request.get(path)).text(), path).not.toContain("localhost");
+  const people = jsonLd(html)
+    .flatMap((g) => g["@graph"] ?? [g])
+    .filter((n) => n["@type"] === "Person");
+  expect(people).toHaveLength(team.length);
+  for (const p of people)
+    expect(Object.keys(p).sort()).toEqual(["@id", "@type", "jobTitle", "name", "url", "worksFor"]);
+});
 
 test("the Google ownership file is served bare", async ({ request }) => {
   const res = await request.get("/googleb162bf75502ce950.html", { maxRedirects: 0 });

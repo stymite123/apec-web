@@ -21,7 +21,7 @@ export const site = siteSchema.parse({
   description:
     "Five specialists from Pakistan building AI agents, GoHighLevel automations, websites, mobile apps, SEO and brand design for clients worldwide. Meet the team.",
   location: "Pakistan · Remote · Worldwide",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://apecdigital.tech",
   themeColor: "#0B1233",
   nav: [
     { label: "Team", href: "/#team" },
@@ -126,7 +126,7 @@ export const site = siteSchema.parse({
     footerExplore: "Explore",
     footerTeam: "The five",
     footerContact: "Contact",
-    whatsapp: "WhatsApp",
+    whatsapp: "Studio WhatsApp",
     scrollCue: "Scroll",
   },
   contact: {

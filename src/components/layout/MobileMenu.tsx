@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { contactHref } from "@/lib/contact-href";
 
 type NavLink = { label: string; href: string };
 
@@ -15,6 +17,7 @@ type MobileMenuProps = {
 
 /** Small-screen navigation: a night sheet with the same section links and one Contact action. */
 export function MobileMenu({ links, cta, labels }: MobileMenuProps) {
+  const path = usePathname();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
@@ -53,7 +56,7 @@ export function MobileMenu({ links, cta, labels }: MobileMenuProps) {
             ))}
           </ul>
           <Link
-            href={cta.href}
+            href={contactHref(path, cta.href)}
             onClick={close}
             className="group relative flex h-14 items-center justify-center"
           >

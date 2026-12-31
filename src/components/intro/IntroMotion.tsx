@@ -67,9 +67,9 @@ export function IntroMotion() {
       copy.style.opacity = String(1 - away);
       copy.style.visibility = away < 0.999 ? "visible" : "hidden";
       copy.style.transform = `translateY(${-35 * away}px)`;
-      if (!mark) poster.style.opacity = String(1 - ramp(t, 0.08, 0.24));
-
       const dawn = smooth(ramp(t, 0.485, 0.54));
+      if (!mark) poster.style.opacity = String(1 - dawn);
+
       manifesto.style.opacity = String(dawn);
       manifesto.style.visibility = dawn > 0.001 ? "visible" : "hidden";
       if (dawn <= 0.001) return;
@@ -155,10 +155,26 @@ export function IntroMotion() {
     addEventListener("pointermove", onPointer, { passive: true });
     document.addEventListener("visibilitychange", wake);
 
+    // No 3D (WebGL off, or the chunk failed): one still screen, and what is below stays put.
+    const rest = () => {
+      stopped = true;
+      cancelAnimationFrame(frame);
+      mark?.dispose();
+      mark = null;
+      const y = scrollY;
+      const before = root.offsetHeight;
+      root.dataset.still = "";
+      copy.style.cssText = "";
+      poster.style.opacity = "";
+      scrollTo({ top: Math.max(0, y - before + root.offsetHeight), behavior: "instant" });
+    };
+
     // three.js (the costly chunk) is fetched once the page has settled, or at the first touch,
     // scroll or key press, whichever comes first; the still logo holds the place until then.
+    let loading = false;
     const load = () => {
-      if (stopped || mark) return;
+      if (stopped || loading) return;
+      loading = true;
       import("./scene")
         .then(({ createMark, createSatin }) => {
           if (stopped) return;
@@ -170,7 +186,10 @@ export function IntroMotion() {
           at = -1;
           wake();
         })
-        .catch((error: unknown) => console.warn("3D opening unavailable, showing the logo", error));
+        .catch((error: unknown) => {
+          console.warn("3D opening unavailable, showing the logo", error);
+          if (!stopped) rest();
+        });
     };
     const early = ["scroll", "touchstart", "pointerdown", "keydown"] as const;
     let timer = 0;

@@ -244,7 +244,7 @@ export function BuildStage({
                 <li
                   key={step.title}
                   data-step
-                  className="group relative flex gap-4 transition-opacity duration-500 data-[state=done]:opacity-55 data-[state=upcoming]:opacity-25 max-md:data-[state=done]:opacity-0 max-md:data-[state=upcoming]:opacity-0 motion-safe:max-md:col-start-1 motion-safe:max-md:row-start-1"
+                  className="group relative flex gap-4 transition-opacity duration-500 data-[state=done]:opacity-55 data-[state=upcoming]:opacity-25 max-md:data-state:col-start-1 max-md:data-state:row-start-1 max-md:data-[state=done]:opacity-0 max-md:data-[state=done]:duration-0 max-md:data-[state=upcoming]:opacity-0 max-md:data-[state=upcoming]:duration-0"
                 >
                   <span className="flex size-[clamp(36px,5.4svh,48px)] shrink-0 items-center justify-center bg-graphite-100 type-display text-[clamp(16px,2.4svh,20px)] text-graphite-950 transition-colors duration-500 clip-hex group-data-[state=current]:bg-apricot">
                     {i + 1}

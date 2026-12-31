@@ -416,6 +416,12 @@
   top: 50vh;
   left: -12vw;
 }
+.intro[data-still] {
+  height: auto;
+}
+.intro[data-still] :is(.intro-manifesto, .intro-dawn) {
+  display: none;
+}
 .intro-line {
   position: absolute;
   inset-inline: 5%;

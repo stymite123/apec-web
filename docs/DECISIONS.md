@@ -2,6 +2,20 @@
 
 Format: date · decision · why · alternatives rejected
 
+## 2027-01-01 · Codex review of the rebuilt site, and what changed
+
+Codex reviewed `main...fb878f5` and answered "fix first". Fixed: the site address defaults to
+https://apecdigital.tech; `/home.html` and `/#portfolio-<slug>` links arrive; Contact on a
+member's page goes to that member; the phone steps in "How we work" no longer cross-fade over
+each other; the opening is one still screen without WebGL or scripts; the 3D scene loads once;
+the home page's data lists only what it shows; `updated` in content/team.ts is the page date
+(change it when a member's text changes). Newsreader is served from `src/app/fonts`, pinned to
+optical size 72 and weight 400 (the only cut used): 279 KB became 45 KB. A new weight or
+optical size needs a new file.
+
+Open, for the owner: the phone number in Hamad's CV differs from the site; the Instagram,
+GitHub, portfolio and NexaFlow links were supplied by Mustafa and not confirmed by each member.
+
 ## 2026-12-31 · The rebuilt site: people first (Mustafa)
 
 Recorded from the branch `feat/people-first-search` (code comments in `src/content/team.ts` point here).

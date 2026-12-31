@@ -41,21 +41,26 @@ export const organization = () => ({
   })),
 });
 
+/** What the home page shows of each person; the rest is on their own page. */
+const personCard = (member: Member) => ({
+  "@type": "Person",
+  "@id": personId(member),
+  name: member.name,
+  jobTitle: member.role,
+  url: memberUrl(member),
+  worksFor: { "@id": ORG_ID },
+});
+
 export const person = (member: Member) => {
   return {
-    "@type": "Person",
-    "@id": personId(member),
-    name: member.name,
-    jobTitle: member.role,
+    ...personCard(member),
     description: member.answer,
-    url: memberUrl(member),
     image: {
       "@type": "ImageObject",
       url: `${site.url}${member.portrait.src}`,
       caption: member.name,
     },
     telephone: `+${member.whatsapp}`,
-    worksFor: { "@id": ORG_ID },
     homeLocation: { "@type": "Place", name: member.location },
     alumniOf: member.education && {
       "@type": "CollegeOrUniversity",
@@ -92,7 +97,7 @@ export const homeGraph = () => ({
       inLanguage: "en",
       publisher: { "@id": ORG_ID },
     },
-    ...team.map(person),
+    ...team.map(personCard),
   ],
 });
 
@@ -106,7 +111,7 @@ export const profileGraph = (member: Member) => ({
       name: member.seo.title,
       description: member.seo.description,
       inLanguage: "en",
-      dateModified: new Date().toISOString(),
+      dateModified: member.updated,
       isPartOf: { "@id": `${site.url}/#website` },
       mainEntity: { "@id": personId(member) },
     },

@@ -1,10 +1,12 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { whenIdle } from "@/lib/idle";
+import { contactHref } from "@/lib/contact-href";
 import { cn } from "@/lib/utils";
 
 type NavLink = { label: string; href: string };
@@ -30,6 +32,7 @@ export function NavIsland({
   cta: NavLink;
   menu: ReactNode;
 }) {
+  const path = usePathname();
   const header = useRef<HTMLElement>(null);
   const indicator = useRef<HTMLSpanElement>(null);
   const linkRow = useRef<HTMLDivElement>(null);
@@ -180,7 +183,7 @@ export function NavIsland({
         </nav>
 
         <Link
-          href={cta.href}
+          href={contactHref(path, cta.href)}
           aria-current={ctaCurrent ? "location" : undefined}
           className="group relative ml-auto hidden h-11 items-center px-5 md:ml-2 md:flex"
         >
