@@ -22,3 +22,14 @@ Placeholder home page, production build (`next start`), `lhci autorun` (mobile, 
 1. Lazy-load the mobile menu's Radix Sheet on first open (≈ 15–20 KB off the shared chunk).
 2. Load GSAP/ScrollTrigger only in components that animate, not in the root provider.
 3. Check `render-blocking-resources` (one CSS file, ~200 ms) — inline critical CSS via `experimental.inlineCss` if it stays.
+
+## Rebuilt site, phone Lighthouse — 2026-12-31 / 2027-01-01
+
+Production build, local `next start`, phone preset with simulated throttling, 3 runs each (`E:/apec/lh.sh`).
+
+| Page | Before (31 Dec) | After: performance (3 runs) | FCP | LCP | TBT |
+| --- | --- | --- | --- | --- | --- |
+| Home | 53 (TBT 1,250 ms, LCP 5.6 s) | 79, 79, 79 | 1.2 s | 5.7 s | 40 ms |
+| Member | 83 (LCP 4.7 s) | 82, 82, 82 | 1.2 s | 4.8 s | 20-40 ms |
+
+Accessibility 96, best practices 100, SEO 100, CLS 0 on all pages. The 3D chunk no longer runs before first touch, first scroll or 3.5 s after load. The simulated LCP (the opening still / the portrait still) is still about 5 s: its real, observed paint is about 0.5 s, and the model delays it behind about 315 KB of preloaded Newsreader font files. Not preloading them was measured worse (FCP 2.7 s). A smaller Newsreader file (no optical-size axis) would remove most of that cost but changes the type design.
