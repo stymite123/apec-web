@@ -112,6 +112,7 @@ export const profileGraph = (member: Member) => ({
     },
     person(member),
     { "@type": "Organization", "@id": ORG_ID, name: site.name, url: site.url },
+    { "@type": "WebSite", "@id": `${site.url}/#website`, url: site.url, name: site.name },
     {
       "@type": "BreadcrumbList",
       itemListElement: [
