@@ -12,11 +12,12 @@ type NavLink = { label: string; href: string };
 type MobileMenuProps = {
   links: NavLink[];
   cta: NavLink;
+  profiles: string[];
   labels: { openMenu: string; menuTitle: string };
 };
 
 /** Small-screen navigation: a night sheet with the same section links and one Contact action. */
-export function MobileMenu({ links, cta, labels }: MobileMenuProps) {
+export function MobileMenu({ links, cta, profiles, labels }: MobileMenuProps) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -56,7 +57,7 @@ export function MobileMenu({ links, cta, labels }: MobileMenuProps) {
             ))}
           </ul>
           <Link
-            href={contactHref(path, cta.href)}
+            href={contactHref(path, cta.href, profiles)}
             onClick={close}
             className="group relative flex h-14 items-center justify-center"
           >

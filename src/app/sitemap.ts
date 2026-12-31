@@ -7,10 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: site.url,
-      lastModified: team
-        .map((member) => member.updated)
-        .sort()
-        .at(-1),
+      lastModified: [site.updated, ...team.map((member) => member.updated)].sort().at(-1),
       priority: 1,
       images: team.map((member) => `${site.url}${member.portrait.src}`),
     },

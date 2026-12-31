@@ -274,6 +274,8 @@ test("search files: sitemap, robots, llms.txt and short links", async ({ request
 test("member pages for unknown slugs are 404", async ({ page }) => {
   const response = await page.goto("/team/not-a-member");
   expect(response?.status()).toBe(404);
+  // The menu must not send a lost visitor back to the missing page.
+  await expect(page.locator('#site-header a[href="/#contact"]')).toBeAttached();
 });
 
 test("unknown URLs show the 404 page", async ({ page }) => {

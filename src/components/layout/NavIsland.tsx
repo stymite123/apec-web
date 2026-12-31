@@ -24,12 +24,14 @@ export function NavIsland({
   mark,
   links,
   cta,
+  profiles,
   menu,
 }: {
   brand: string;
   mark: ReactNode;
   links: NavLink[];
   cta: NavLink;
+  profiles: string[];
   menu: ReactNode;
 }) {
   const path = usePathname();
@@ -183,7 +185,7 @@ export function NavIsland({
         </nav>
 
         <Link
-          href={contactHref(path, cta.href)}
+          href={contactHref(path, cta.href, profiles)}
           aria-current={ctaCurrent ? "location" : undefined}
           className="group relative ml-auto hidden h-11 items-center px-5 md:ml-2 md:flex"
         >

@@ -140,6 +140,8 @@ export const processStepSchema = z.object({
 });
 
 export const siteSchema = z.object({
+  /** The day the home page's own text last changed (the sitemap's date for it). */
+  updated: z.iso.date(),
   name: nonEmpty,
   shortName: nonEmpty,
   expansion: orTodo(nonEmpty),

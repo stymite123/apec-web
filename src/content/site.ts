@@ -7,6 +7,7 @@ import { siteSchema } from "./schema";
  */
 export const site = siteSchema.parse({
   name: "APEC Digital",
+  updated: "2027-01-01",
   shortName: "APEC",
   expansion: "Agency for Professionals, Experienced & Creatives",
   tagline: "Innovate | Grow | Succeed",
