@@ -214,9 +214,11 @@ export const siteSchema = z.object({
     footerTeam: nonEmpty,
     footerContact: nonEmpty,
     whatsapp: nonEmpty,
+    youtube: nonEmpty,
     scrollCue: nonEmpty,
   }),
   contact: z.object({
+    youtube: z.url(),
     email: z.email(),
     phone: nonEmpty,
     /** Digits only, international format, for https://wa.me/<number> */

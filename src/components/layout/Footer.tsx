@@ -7,7 +7,7 @@ import { team } from "@/content/team";
 import { shouldRender } from "@/lib/todo";
 
 export function Footer() {
-  const { email, phone, whatsapp } = site.contact;
+  const { email, phone, whatsapp, youtube } = site.contact;
   const year = new Date().getFullYear();
 
   return (
@@ -85,6 +85,16 @@ export function Footer() {
                 className="transition-colors hover:text-apricot"
               >
                 {site.labels.whatsapp}
+              </a>
+            </li>
+            <li>
+              <a
+                href={youtube}
+                target="_blank"
+                rel="me noopener noreferrer"
+                className="transition-colors hover:text-apricot"
+              >
+                {site.labels.youtube}
               </a>
             </li>
           </ul>

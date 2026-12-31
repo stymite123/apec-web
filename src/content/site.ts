@@ -128,11 +128,13 @@ export const site = siteSchema.parse({
     footerTeam: "The five",
     footerContact: "Contact",
     whatsapp: "Studio WhatsApp",
+    youtube: "YouTube",
     scrollCue: "Scroll",
   },
   contact: {
     email: "contact.apecdigital@gmail.com",
     phone: "+92 326 5698123",
     whatsapp: "923265698123",
+    youtube: "https://www.youtube.com/@APECDigital",
   },
 });

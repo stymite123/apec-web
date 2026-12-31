@@ -69,6 +69,8 @@ test("the home page names the real site and only what it shows of each person", 
   expect(html).toMatch(/rel="canonical" href="https:\/\/apecdigital\.tech\/?"/);
   for (const path of ["/", "/sitemap.xml", "/robots.txt", "/llms.txt"])
     expect(await (await request.get(path)).text(), path).not.toContain("localhost");
+  // The studio's own channel: linked where people see it and named in the data.
+  expect(html.split("https://www.youtube.com/@APECDigital").length).toBeGreaterThan(2);
   const people = jsonLd(html)
     .flatMap((g) => g["@graph"] ?? [g])
     .filter((n) => n["@type"] === "Person");

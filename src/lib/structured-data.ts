@@ -28,6 +28,7 @@ export const organization = () => ({
   telephone: `+${site.contact.whatsapp}`,
   address: { "@type": "PostalAddress", addressCountry: "PK" },
   areaServed: "Worldwide",
+  sameAs: [site.contact.youtube],
   founder: founder && { "@id": personId(founder) },
   employee: team.map((member) => ({ "@id": personId(member) })),
   makesOffer: services.map((service) => ({
