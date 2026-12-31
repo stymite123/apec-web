@@ -349,30 +349,109 @@
   }
 }
 
-/* Decorative hero motion stops while the dawn panel covers the hero. */
-[data-hero][data-covered] .animate-float,
-[data-hero][data-covered] .animate-aura {
-  animation-play-state: paused;
+/* ---------------------------------------------------------------------------
+   The opening (components/intro): pinned for three screens of scrolling. IntroMotion
+   sets transform and opacity; the resting styles here are what shows before it runs.
+   --------------------------------------------------------------------------- */
+.intro {
+  height: 400svh;
 }
-
-.field-char {
-  opacity: 0.12;
-  animation: field-light 0.9s var(--ease-out-expo) forwards;
-  animation-delay: calc(0.2s + var(--i, 0) * 30ms);
+.intro-dawn {
+  top: calc((100% - 100svh) * 0.5);
 }
-.field-rise {
-  animation: field-rise 0.9s var(--ease-out-expo) both;
-  animation-delay: var(--d, 0s);
+.intro-satin {
+  background:
+    radial-gradient(ellipse at 78% 55%, rgb(22 43 80 / 0.7), transparent 58%),
+    linear-gradient(130deg, #070b21, #0b1530 65%, #0c0e25);
 }
-@keyframes field-light {
-  to {
-    opacity: 1;
+.intro-satin canvas,
+[data-intro-scene] canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+[data-ready] .intro-satin canvas,
+[data-ready] [data-intro-scene] canvas {
+  opacity: 1;
+}
+.intro-poster {
+  right: 4%;
+  bottom: 3%;
+  width: min(62vw, 34svh);
+  height: auto;
+  transition: opacity 0.5s ease;
+  mask-image: radial-gradient(closest-side, #000 80%, transparent);
+}
+@media (min-width: 760px) {
+  .intro-poster {
+    top: 50%;
+    right: 3%;
+    bottom: auto;
+    width: min(44vw, 72svh);
+    transform: translateY(-50%);
   }
 }
-@keyframes field-rise {
-  from {
-    opacity: 0;
-    transform: translateY(1rem);
+[data-ready] .intro-poster {
+  opacity: 0;
+}
+.intro-manifesto {
+  visibility: hidden;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at 8% 100%, rgb(228 209 216 / 0.7), transparent 50%),
+    linear-gradient(145deg, #bcd3ee, #95b2da 50%, #b9c6d9);
+}
+.intro-arc {
+  position: absolute;
+  top: 35vh;
+  left: -22vw;
+  width: 140vw;
+  height: 80vw;
+  border: 1px solid rgb(255 255 255 / 0.3);
+  border-radius: 50%;
+  rotate: -24deg;
+}
+.intro-arc-2 {
+  top: 50vh;
+  left: -12vw;
+}
+.intro-line {
+  position: absolute;
+  inset-inline: 5%;
+  top: 50%;
+  visibility: hidden;
+  translate: 0 -62%;
+  text-align: center;
+  font-size: clamp(3.2rem, 8.8vw, 9rem);
+  line-height: 0.98;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    height: auto;
+  }
+  .intro-manifesto,
+  .intro-dawn {
+    display: none;
+  }
+}
+
+/* The moving portrait on member pages: melts into the page on the text side. */
+.film-portrait {
+  mask-image: linear-gradient(0deg, transparent, #000 45%);
+}
+.film-crop {
+  object-position: var(--focus) 30%;
+}
+@media (min-width: 768px) {
+  .film-crop {
+    object-position: var(--focus-wide) 30%;
+  }
+  .film-portrait {
+    mask-image:
+      linear-gradient(90deg, transparent 4%, rgb(0 0 0 / 0.35) 26%, #000 48%),
+      linear-gradient(0deg, transparent 4%, #000 34%);
+    mask-composite: intersect;
   }
 }
 

@@ -1,18 +1,27 @@
-import { ArrowLeftIcon, ArrowRightIcon, MailIcon, MessageCircleIcon } from "lucide-react";
+import {
+  ArrowUpRightIcon,
+  DownloadIcon,
+  FileTextIcon,
+  MailIcon,
+  MessageCircleIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
-import { Copy, Todo } from "@/components/dev/Todo";
-import { SplitReveal } from "@/components/motion/SplitReveal";
+import { FilmPortrait } from "@/components/member/FilmPortrait";
+import { Questions } from "@/components/sections/Questions";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SceneStage } from "@/components/showcase/SceneStage";
 import { ShapeLink } from "@/components/ui/shape-link";
+import { SocialIcon } from "@/components/ui/social-links";
+import type { Accent } from "@/content/schema";
 import { site } from "@/content/site";
-import { callName, getMember, team, visibleSkills } from "@/content/team";
-import { whatsappHref } from "@/lib/contact";
-import { isTodo, shouldRender } from "@/lib/todo";
+import { callName, getMember, memberQuestions, socialName, team } from "@/content/team";
+import { fillName, memberWhatsapp } from "@/lib/contact";
+import { profileGraph } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
 
 export const dynamicParams = false;
@@ -24,274 +33,371 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/team/[slug]">): Promise<Metadata> {
   const member = getMember((await params).slug);
   if (!member) return {};
-  const title = `${member.name} — ${member.role}`;
-  const description = isTodo(member.headline) ? undefined : member.headline;
+  const { title, description } = member.seo;
+  const url = `/team/${member.slug}`;
   return {
     title,
     description,
-    alternates: { canonical: `/team/${member.slug}` },
-    openGraph: { type: "profile", title, description, url: `/team/${member.slug}` },
+    authors: [{ name: member.name, url }],
+    alternates: { canonical: url },
+    openGraph: { type: "profile", title, description, url, siteName: site.name },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
-const fill = (template: string, name: string) => template.replaceAll("{name}", name);
+/** One quiet colour per person, used for the small things only. */
+const ACCENT: Record<Accent, string> = {
+  silver: "var(--color-silver-300)",
+  brand: "var(--color-action-300)",
+  ice: "var(--color-dawn-300)",
+  cobalt: "var(--color-brand-300)",
+  wine: "var(--color-rose-300)",
+};
 
-function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Heading({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <section
-      aria-labelledby={id}
-      className="grid gap-6 border-t border-grey-800 py-14 md:grid-cols-12"
-    >
-      <SplitReveal as="h2" id={id} className="type-display text-title text-star md:col-span-4">
-        {title}
-      </SplitReveal>
-      <div className="md:col-span-8">{children}</div>
-    </section>
+    <h2 id={id} className="type-serif text-title text-balance">
+      {children}
+    </h2>
   );
 }
 
-/** Slanted tag (skills, tools). */
-function Tag({ children, dashed }: { children: ReactNode; dashed?: boolean }) {
-  return (
-    <li className="relative px-4 py-2 text-star">
-      <span
-        aria-hidden
-        className={cn(
-          "absolute inset-0 -skew-x-12 rounded-[3px] border-2",
-          dashed ? "border-dashed border-wine-400" : "border-grey-700 bg-grey-800",
-        )}
-      />
-      <span className="relative flex items-center gap-2">{children}</span>
-    </li>
-  );
-}
-
-/** Member CV page (brief §8.2): the character card, then the record. Only real content renders in production. */
+/**
+ * A member's page: their moving portrait, who they are in one sentence, what they do
+ * with a working demonstration of it, their work, background, plain answers, and their
+ * own WhatsApp and profiles. Everything comes from content/team.ts.
+ */
 export default async function MemberPage({ params }: PageProps<"/team/[slug]">) {
   const member = getMember((await params).slug);
   if (!member) notFound();
 
   const copy = site.member;
   const name = callName(member);
-  const index = team.findIndex((m) => m.slug === member.slug);
-  const previous = team[(index - 1 + team.length) % team.length];
-  const next = team[(index + 1) % team.length];
-  const skills = visibleSkills(member);
-  const showCurrently = member.currently?.public;
-  const pageUrl = `${site.url}/team/${member.slug}`;
+  const words = member.name.split(" ");
+  const others = team.filter((m) => m.slug !== member.slug);
+  const fill = (template: string) => fillName(template, name);
+
+  const facts = [
+    { term: "Based in", value: `${member.location}, working worldwide` },
+    ...(member.ventures ?? []).map((v) => ({
+      term: v.role,
+      value: v.status ? `${v.name}, ${v.status.toLowerCase()}` : v.name,
+    })),
+    ...(member.education
+      ? [{ term: member.education.degree, value: member.education.school }]
+      : []),
+    ...(member.languages ? [{ term: "Languages", value: member.languages.join(", ") }] : []),
+  ].slice(0, 4);
 
   const contactButtons = (
-    <div className="flex flex-wrap gap-4">
-      <ShapeLink href={whatsappHref(fill(copy.whatsappMessage, name))} external>
+    <div className="flex flex-wrap gap-3">
+      <ShapeLink href={memberWhatsapp(member)} external>
         <MessageCircleIcon aria-hidden className="size-4.5" />
-        {fill(copy.workWith, name)}
+        {fill(copy.workWith)}
       </ShapeLink>
-      <ShapeLink
-        href={`mailto:${site.contact.email}?subject=${encodeURIComponent(fill(copy.emailSubject, name))}`}
-        variant="outline"
-        fill="var(--color-star)"
-      >
-        <MailIcon aria-hidden className="size-4.5" />
-        {copy.emailLabel}
-      </ShapeLink>
+      {member.socials.map((social) => (
+        <ShapeLink key={social.url} href={social.url} external variant="outline" className="px-6">
+          <SocialIcon platform={social.platform} className="size-4.5" />
+          {socialName[social.platform]}
+        </ShapeLink>
+      ))}
     </div>
   );
 
   return (
-    <article className="container-site">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: member.name,
-          jobTitle: member.role,
-          url: pageUrl,
-          ...(member.portrait && { image: `${site.url}${member.portrait.src}` }),
-          ...(skills.some((s) => s.confirmed) && {
-            knowsAbout: skills.filter((s) => s.confirmed).map((s) => s.name),
-          }),
-          memberOf: { "@type": "Organization", name: site.name, url: site.url },
-          ...(showCurrently &&
-            member.currently && {
-              worksFor: { "@type": "Organization", name: member.currently.org },
-            }),
-          sameAs: member.socials.map((s) => s.url),
-        }}
-      />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "BreadcrumbList",
-          itemListElement: [
-            { "@type": "ListItem", position: 1, name: site.name, item: site.url },
-            {
-              "@type": "ListItem",
-              position: 2,
-              name: copy.breadcrumbTeam,
-              item: `${site.url}/#team`,
-            },
-            { "@type": "ListItem", position: 3, name: member.name, item: pageUrl },
-          ],
-        }}
-      />
+    <article style={{ "--who": ACCENT[member.accent] } as CSSProperties}>
+      <JsonLd data={profileGraph(member)} />
 
-      <header className="grid gap-10 pt-10 pb-14 md:grid-cols-12 md:items-end md:pt-16 md:pb-20">
-        {/* Portrait in colour, as on the home page (Mustafa 2026-10-17). */}
-        <div className="relative overflow-hidden rounded-[6px] bg-[#0e0e0e] md:col-span-5">
-          {member.portrait ? (
-            <Image
-              src={member.portrait.src}
-              alt={member.portrait.alt}
-              width={1200}
-              height={1500}
-              priority
-              sizes="(min-width: 768px) 40vw, 100vw"
-              className="aspect-[4/5] h-auto w-full object-cover object-top"
+      <header
+        data-theme="mono"
+        className="relative isolate -mt-(--nav-height) overflow-hidden bg-studio-950 pt-[46svh] md:flex md:min-h-svh md:flex-col md:justify-end md:pt-(--nav-height)"
+      >
+        <FilmPortrait
+          {...member.film}
+          alt={`${member.name}, ${member.role}`}
+          labels={{ play: "Play the portrait", pause: "Pause the portrait" }}
+        />
+        <div className="relative z-10 container-site">
+          <h1
+            className={cn(
+              "type-serif leading-[0.86] text-star",
+              // Long first names step down so they never reach the face.
+              words.some((word) => word.length > 7)
+                ? "text-[clamp(4rem,min(9vw,17svh),9.5rem)]"
+                : "text-[clamp(4rem,min(11.5vw,21svh),12rem)]",
+            )}
+          >
+            {words.slice(0, -1).join(" ")} <span className="block">{words.at(-1)}</span>
+          </h1>
+          <p className="mt-6 text-[19px] font-medium text-(--who) md:text-[22px]">{member.role}</p>
+          <p className="mt-3 max-w-[38ch] text-lead text-star/85">{member.headline}</p>
+          <div className="mt-8">{contactButtons}</div>
+        </div>
+        <dl className="relative z-10 container-site mt-12 grid grid-cols-2 gap-x-8 md:mt-14 lg:flex">
+          {facts.map((fact) => (
+            <div key={fact.term} className="border-t border-white/15 py-5 lg:flex-1">
+              <dt className="text-[14px] text-grey-400">{fact.term}</dt>
+              <dd className="mt-1 text-[15px] text-star md:text-[16px]">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </header>
+
+      <section
+        data-theme="mono"
+        aria-labelledby="about"
+        className="bg-studio-950 py-24 text-star md:py-32"
+      >
+        <div className="container-site grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <Heading id="about">{copy.about}</Heading>
+          </div>
+          <p className="max-w-[36ch] type-serif text-[clamp(1.5rem,2.3vw,2.25rem)] leading-[1.35] tracking-[-0.015em] text-star/90 sm:max-w-[46ch] lg:col-span-8">
+            {member.bio}
+          </p>
+        </div>
+
+        {member.ventures && (
+          <div className="container-site mt-20 md:mt-28">
+            <ul aria-label={copy.ventures} className="grid gap-4 md:grid-cols-2">
+              {member.ventures.map((venture) => (
+                <li key={venture.name} className="rounded-[16px] bg-studio-900 p-7 md:p-10">
+                  <p className="flex flex-wrap items-center gap-x-3 text-[15px] text-(--who)">
+                    {venture.role}
+                    {venture.status && <span className="text-grey-400">{venture.status}</span>}
+                  </p>
+                  <h3 className="mt-4 type-serif text-[clamp(2.25rem,4vw,3.75rem)] leading-none">
+                    {venture.name}
+                  </h3>
+                  <p className="mt-5 max-w-[48ch] leading-[1.65] text-grey-300">
+                    {venture.summary}
+                  </p>
+                  {venture.name !== site.name && (
+                    <a
+                      href={venture.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-6 inline-flex min-h-11 items-center gap-1.5 font-medium hover:underline"
+                    >
+                      {new URL(venture.href).host}
+                      <ArrowUpRightIcon aria-hidden className="size-4" />
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+
+      <section
+        data-theme="paper"
+        aria-labelledby="capabilities"
+        className="bg-paper py-24 text-ink md:py-32"
+      >
+        <div className="container-site">
+          <Heading id="capabilities">{fill(copy.capabilities)}</Heading>
+          <div className="mt-12 grid items-start gap-12 lg:grid-cols-12 lg:gap-16">
+            <SceneStage
+              slug={member.service}
+              className="[--z:0.44] min-[440px]:[--z:0.5] sm:[--z:0.74] md:[--z:0.9] lg:sticky lg:top-28 lg:col-span-7 lg:[--z:0.68] xl:[--z:0.9] 2xl:[--z:0.96]"
             />
-          ) : (
-            <div className="flex aspect-[4/5] items-center justify-center type-display text-mega text-white/40">
-              {member.name.slice(0, 1)}
+            <ul className="border-b border-ink/12 lg:col-span-5">
+              {member.capabilities.map((item) => (
+                <li key={item.title} className="border-t border-ink/12 py-6">
+                  <h3 className="text-[21px] font-semibold tracking-[-0.015em]">{item.title}</h3>
+                  <p className="mt-2 max-w-[48ch] leading-[1.6] text-ink-600">{item.summary}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {member.projects.length > 0 && (
+        <section
+          data-theme="graphite"
+          aria-labelledby="projects"
+          className="bg-graphite-950 py-24 text-graphite-100 md:py-32"
+        >
+          <div className="container-site">
+            <Heading id="projects">{copy.projects}</Heading>
+            <ul className="mt-12 border-b border-white/12">
+              {member.projects.map((project) => (
+                <li
+                  key={project.title}
+                  className="grid gap-x-10 gap-y-2 border-t border-white/12 py-8 lg:grid-cols-12 lg:items-baseline"
+                >
+                  <h3 className="type-serif text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.1] lg:col-span-5">
+                    {project.title}
+                  </h3>
+                  <div className="lg:col-span-5">
+                    <p className="max-w-[56ch] leading-[1.65] text-graphite-100/80">
+                      {project.summary}
+                    </p>
+                    <p className="mt-2 text-[14px] text-grey-400">{project.stack}</p>
+                  </div>
+                  {project.link && (
+                    <a
+                      href={project.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-1.5 font-medium text-(--who) hover:underline lg:col-span-2 lg:justify-self-end"
+                    >
+                      {project.link.label}
+                      <ArrowUpRightIcon aria-hidden className="size-4" />
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      <section
+        data-theme="mono"
+        aria-labelledby="background"
+        className="bg-studio-950 pt-24 text-star md:pt-32"
+      >
+        <div className="container-site grid gap-16 lg:grid-cols-12">
+          {member.experience.length > 0 && (
+            <div className="lg:col-span-7">
+              <Heading id="background">{copy.experience}</Heading>
+              <ol className="mt-10 border-b border-white/12">
+                {member.experience.map((role) => (
+                  <li
+                    key={`${role.title}-${role.org}`}
+                    className="grid gap-x-8 gap-y-1 border-t border-white/12 py-6 sm:grid-cols-[9rem_1fr]"
+                  >
+                    <p className="text-[15px] text-grey-400">{role.period}</p>
+                    <div>
+                      <h3 className="text-[19px] font-medium">
+                        {role.title}
+                        {role.org && <span className="text-grey-400">, {role.org}</span>}
+                      </h3>
+                      <p className="mt-2 max-w-[56ch] leading-[1.6] text-grey-300">
+                        {role.summary}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+
+          <div className={member.experience.length > 0 ? "lg:col-span-5" : "lg:col-span-8"}>
+            <Heading id={member.experience.length > 0 ? "skills" : "background"}>
+              {copy.skills}
+            </Heading>
+            <dl className="mt-10 border-b border-white/12">
+              {member.skills.map((group) => (
+                <div key={group.name} className="border-t border-white/12 py-6">
+                  <dt className="text-[15px] text-grey-400">{group.name}</dt>
+                  <dd className="mt-2 text-[17px] leading-[1.6]">{group.items.join(", ")}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          {member.cv && (
+            <div
+              className={
+                member.experience.length > 0
+                  ? "flex flex-wrap items-center gap-8 lg:col-span-12"
+                  : "lg:col-span-4 lg:pt-28"
+              }
+            >
+              <Image
+                src={member.cv.preview}
+                alt={`First page of ${name}'s CV`}
+                width={180}
+                height={240}
+                className="aspect-3/4 w-36 rounded-[6px] bg-white object-cover object-top"
+              />
+              <div className="mt-6 lg:mt-0">
+                <h3 className="type-serif text-[28px] lg:mt-6">{copy.cv}</h3>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <ShapeLink href={member.cv.pdf} external variant="outline" className="px-6">
+                    <FileTextIcon aria-hidden className="size-4.5" />
+                    {copy.viewCv}
+                  </ShapeLink>
+                  <a
+                    href={member.cv.pdf}
+                    download={`${member.slug}-CV.pdf`}
+                    className="inline-flex h-12 items-center gap-2 px-2 type-ui text-[16px] hover:underline"
+                  >
+                    <DownloadIcon aria-hidden className="size-4.5" />
+                    {copy.downloadCv}
+                  </a>
+                </div>
+              </div>
             </div>
           )}
         </div>
+      </section>
 
-        <div className="flex flex-col gap-6 md:col-span-7">
-          <p className="type-ui text-[15px] text-grey-400">{member.role}</p>
-          <h1 className="type-display text-[clamp(3.25rem,8vw,8rem)] leading-[0.84] text-star">
-            {member.name}
-          </h1>
-          {shouldRender(member.headline) && (
-            <p className="max-w-xl text-lead text-grey-400">
-              <Copy value={member.headline} />
-            </p>
-          )}
-          {showCurrently && member.currently && (
-            <p className="text-star">
-              <span className="mr-3 type-ui text-[14px] text-apricot">{copy.currently}</span>
-              {member.currently.title}, {member.currently.org}
-            </p>
-          )}
-          {contactButtons}
-        </div>
-      </header>
+      <Questions title={copy.questions} items={memberQuestions(member)} />
 
-      {shouldRender(member.bio) && (
-        <Block id="about" title={copy.about}>
-          <p className="max-w-2xl text-lead text-grey-400">
-            <Copy value={member.bio} />
+      <section
+        id="contact"
+        data-theme="night"
+        aria-labelledby="contact-title"
+        className="bg-[radial-gradient(ellipse_at_95%_80%,rgb(72_20_35/0.6),transparent_60%),linear-gradient(135deg,var(--color-night-900),var(--color-oxblood-900))] py-28 text-star md:py-36"
+      >
+        <div className="container-site">
+          <h2
+            id="contact-title"
+            className="max-w-[13ch] type-serif text-display leading-[0.94] text-balance"
+          >
+            {fill(copy.ctaTitle)}
+          </h2>
+          <p className="mt-8 text-lead text-star/75">{fill(copy.ctaIntro)}</p>
+          <p className="mt-2 type-serif text-[clamp(1.9rem,4vw,3.4rem)] tabular-nums">
+            <a href={`tel:+${member.whatsapp}`} className="hover:underline">
+              {member.phone}
+            </a>
           </p>
-        </Block>
-      )}
-
-      {skills.length > 0 && (
-        <Block id="skills" title={copy.skills}>
-          <ul className="flex flex-wrap gap-3">
-            {skills.map((skill) => (
-              <Tag key={skill.name} dashed={!skill.confirmed}>
-                {skill.name}
-                {!isTodo(skill.level) && (
-                  <span className="type-ui text-[12px] text-grey-400">{skill.level}</span>
-                )}
-              </Tag>
-            ))}
-          </ul>
-        </Block>
-      )}
-
-      {member.tools.length > 0 && (
-        <Block id="tools" title={copy.tools}>
-          <ul className="flex flex-wrap gap-3">
-            {member.tools.map((tool) => (
-              <Tag key={tool}>{tool}</Tag>
-            ))}
-          </ul>
-        </Block>
-      )}
-
-      {member.experience.length > 0 && (
-        <Block id="experience" title={copy.experience}>
-          <ol className="space-y-8 border-l-2 border-dashed border-grey-700 pl-8">
-            {member.experience.map((role) => (
-              <li key={`${role.title}-${role.org}`} className="relative">
-                <span
-                  aria-hidden
-                  className="absolute top-0.5 -left-[45px] size-6 bg-apricot clip-hex"
-                />
-                <p className="text-xl font-semibold text-star">
-                  {role.title}, {role.org}
-                </p>
-                {shouldRender(role.start) && (
-                  <p className="mt-1 type-ui text-[14px] text-grey-400">
-                    <Copy value={role.start} /> to {role.end ?? copy.present}
-                  </p>
-                )}
-                {shouldRender(role.summary) && (
-                  <p className="mt-2 text-grey-400">
-                    <Copy value={role.summary} />
-                  </p>
-                )}
-              </li>
-            ))}
-          </ol>
-        </Block>
-      )}
-
-      <Block id="projects" title={copy.projects}>
-        {member.projects.length > 0 && (
-          <ul className="grid gap-4 sm:grid-cols-2">
-            {member.projects.map((project) => (
-              <li key={project.slug} className="bg-grey-800 p-6 [--cut:16px] clip-chamfer">
-                <p className="text-xl font-semibold text-star">{project.title}</p>
-                {shouldRender(project.summary) && (
-                  <p className="mt-2 text-grey-400">
-                    <Copy value={project.summary} />
-                  </p>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-        {member.projects.length < 3 && <p className="mt-4 text-grey-400">{copy.projectsComing}</p>}
-        {member.projects.length === 0 && (
-          <Todo className="mt-4">TODO: 2–4 projects (title, problem, what you did, result)</Todo>
-        )}
-      </Block>
-
-      <section className="relative my-14 overflow-hidden rounded-[6px] border border-white/15 bg-black p-8 md:p-12">
-        <h2 className="relative type-display text-title text-white">{fill(copy.ctaTitle, name)}</h2>
-        <div className="relative mt-8">{contactButtons}</div>
+          <div className="mt-8">{contactButtons}</div>
+          <a
+            href={`mailto:${site.contact.email}?subject=${encodeURIComponent(fill(copy.emailSubject))}`}
+            className="mt-6 inline-flex min-h-11 items-center gap-2 text-star/75 hover:text-star hover:underline"
+          >
+            <MailIcon aria-hidden className="size-4.5" />
+            {site.contact.email}
+          </a>
+        </div>
       </section>
 
       <nav
         aria-label={copy.allMembers}
-        className="grid grid-cols-2 gap-4 border-t border-grey-800 py-10 text-grey-400"
+        data-theme="mono"
+        className="bg-studio-950 py-20 text-star md:py-24"
       >
-        {previous && (
-          <Link
-            href={`/team/${previous.slug}`}
-            className="group flex flex-col gap-1 hover:text-star"
-          >
-            <span className="flex items-center gap-2 type-ui text-[14px]">
-              <ArrowLeftIcon aria-hidden className="size-3.5" /> {copy.previous}
-            </span>
-            <span className="type-display text-[clamp(1.75rem,3vw,2.75rem)] leading-none text-star transition-colors group-hover:text-apricot">
-              {previous.name}
-            </span>
-          </Link>
-        )}
-        {next && (
-          <Link
-            href={`/team/${next.slug}`}
-            className="group flex flex-col items-end gap-1 text-right hover:text-star"
-          >
-            <span className="flex items-center gap-2 type-ui text-[14px]">
-              {copy.next} <ArrowRightIcon aria-hidden className="size-3.5" />
-            </span>
-            <span className="type-display text-[clamp(1.75rem,3vw,2.75rem)] leading-none text-star transition-colors group-hover:text-apricot">
-              {next.name}
-            </span>
-          </Link>
-        )}
+        <div className="container-site">
+          <p className="type-serif text-[clamp(1.75rem,3vw,2.75rem)]">{copy.allMembers}</p>
+          <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {others.map((other) => (
+              <li key={other.slug}>
+                <Link href={`/team/${other.slug}`} className="group block">
+                  <span className="relative block aspect-4/5 overflow-hidden rounded-[10px] bg-studio-900">
+                    <Image
+                      src={other.portrait.src}
+                      alt={other.portrait.alt}
+                      fill
+                      sizes="(min-width: 1024px) 22vw, 46vw"
+                      className="object-cover object-top transition-transform duration-500 ease-out-expo group-hover:scale-[1.02]"
+                    />
+                  </span>
+                  <span className="mt-4 block type-serif text-[22px] leading-tight group-hover:underline">
+                    {other.name}
+                  </span>
+                  <span className="mt-1 block text-[15px] text-grey-400">{other.role}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </nav>
     </article>
   );

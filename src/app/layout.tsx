@@ -14,7 +14,7 @@ import { GsapRegister } from "@/providers/GsapRegister";
 import { archivo, jetbrainsMono, newsreader } from "./fonts";
 import "./globals.css";
 
-const defaultTitle = isTodo(site.tagline) ? site.name : `${site.name} — ${site.tagline}`;
+const defaultTitle = site.title;
 const description = isTodo(site.description) ? undefined : site.description;
 
 export const metadata: Metadata = {
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   title: { default: defaultTitle, template: `%s | ${site.name}` },
   description,
   applicationName: site.name,
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   openGraph: {
     type: "website",
     siteName: site.name,

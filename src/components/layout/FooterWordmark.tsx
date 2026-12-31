@@ -34,7 +34,7 @@ export function FooterWordmark({ text }: { text: string }) {
     { scope: ref },
   );
 
-  const word = "type-display block text-center text-[clamp(5rem,28vw,27rem)] leading-[0.9]";
+  const word = "type-display block text-center text-[clamp(5rem,28vw,27rem)] leading-[1.1]";
 
   return (
     <div ref={ref} aria-hidden className="overflow-hidden pt-16 select-none">

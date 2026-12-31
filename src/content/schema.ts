@@ -27,48 +27,31 @@ const wordCount = (min: number, max: number) =>
     { message: `must be ${min}–${max} words` },
   );
 
-export const skillLevelSchema = z.enum(["expert", "advanced", "proficient"]);
 export const accentSchema = z.enum(["silver", "brand", "ice", "cobalt", "wine"]);
-export const availabilitySchema = z.enum(["available", "limited", "booked"]);
-export const socialPlatformSchema = z.enum([
-  "linkedin",
-  "github",
-  "behance",
-  "dribbble",
-  "x",
-  "fiverr",
-  "upwork",
-  "website",
-  "email",
-]);
-
-/** `confirmed` = the member stated it. The level may still be a TODO (shown without a level). */
-const skillSchema = z.object({
-  name: nonEmpty,
-  level: orTodo(skillLevelSchema),
-  group: orTodo(nonEmpty),
-  confirmed: z.boolean(),
-});
+export const socialPlatformSchema = z.enum(["instagram", "github", "linkedin", "website"]);
 
 const experienceSchema = z.object({
+  period: nonEmpty,
   title: nonEmpty,
-  org: nonEmpty,
-  start: orTodo(nonEmpty),
-  end: z.string().optional(),
-  summary: orTodo(nonEmpty),
-  highlights: z.array(nonEmpty).optional(),
+  org: nonEmpty.optional(),
+  summary: nonEmpty,
 });
 
 const projectSchema = z.object({
-  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   title: nonEmpty,
-  summary: orTodo(nonEmpty),
-  role: orTodo(nonEmpty),
-  stack: z.array(nonEmpty),
-  outcome: z.string().optional(),
-  link: z.url().optional(),
-  cover: z.string().optional(),
-  featured: z.boolean().optional(),
+  /** Tools and context, one line. */
+  stack: nonEmpty,
+  summary: nonEmpty,
+  link: z.object({ label: nonEmpty, href: z.url() }).optional(),
+});
+
+/** A company the member founded or co-founded. */
+const ventureSchema = z.object({
+  name: nonEmpty,
+  role: nonEmpty,
+  status: nonEmpty.optional(),
+  summary: nonEmpty,
+  href: z.url(),
 });
 
 export const teamMemberSchema = z.object({
@@ -78,43 +61,41 @@ export const teamMemberSchema = z.object({
   /** Name used in "Work with {name}"; defaults to the first word of `name`. */
   callName: nonEmpty.optional(),
   role: nonEmpty,
-  headline: orTodo(nonEmpty.max(90)),
-  bio: orTodo(wordCount(60, 120)),
+  /** One plain sentence that answers "Who is {name}?" on its own (search and AI answers). */
+  answer: nonEmpty.max(240),
+  headline: nonEmpty.max(90),
+  bio: wordCount(50, 120),
   accent: accentSchema,
-  portrait: z.object({ src: nonEmpty, alt: nonEmpty }).optional(),
-  location: z.string().optional(),
-  timezone: z.string().optional(),
-  availability: orTodo(availabilitySchema),
-  currently: z.object({ title: nonEmpty, org: nonEmpty, public: z.boolean() }).optional(),
-  yearsExperience: z.number().int().nonnegative().optional(),
+  portrait: z.object({ src: nonEmpty, alt: nonEmpty }),
+  /** The moving portrait and its first frame; the crop's object-position x in percent, on
+   * phones (`focus`: centres the face) and wide screens (`focusWide`: clears the name). */
+  film: z.object({
+    video: nonEmpty,
+    poster: nonEmpty,
+    focus: z.number().min(0).max(100),
+    focusWide: z.number().min(0).max(100),
+  }),
+  location: nonEmpty,
+  /** Digits only, international format: this person's own WhatsApp. */
+  whatsapp: z.string().regex(/^\d{8,15}$/),
+  phone: nonEmpty,
   languages: z.array(nonEmpty).optional(),
-  skills: z.array(skillSchema),
-  tools: z.array(nonEmpty),
-  services: z.array(nonEmpty),
+  education: z.object({ degree: nonEmpty, school: nonEmpty, note: nonEmpty.optional() }).optional(),
+  capabilities: z
+    .array(z.object({ title: nonEmpty, summary: nonEmpty }))
+    .min(3)
+    .max(5),
+  skills: z.array(z.object({ name: nonEmpty, items: z.array(nonEmpty).min(1) })).min(1),
+  /** The service this person leads (content/services.ts); picks the demonstration scene. */
+  service: nonEmpty,
+  ventures: z.array(ventureSchema).optional(),
   experience: z.array(experienceSchema),
   projects: z.array(projectSchema),
-  certifications: z
-    .array(
-      z.object({
-        name: nonEmpty,
-        issuer: nonEmpty,
-        year: z.number().int().optional(),
-        url: z.url().optional(),
-      }),
-    )
-    .optional(),
-  education: z
-    .array(
-      z.object({
-        degree: nonEmpty,
-        school: nonEmpty,
-        year: z.number().int().optional(),
-      }),
-    )
-    .optional(),
-  socials: z.array(z.object({ platform: socialPlatformSchema, url: z.url() })),
-  cvPdf: z.string().optional(),
-  seo: z.object({ title: z.string().optional(), description: z.string().optional() }).optional(),
+  /** Extra questions, on top of the ones every member page answers. */
+  questions: z.array(z.object({ q: nonEmpty, a: nonEmpty })).optional(),
+  socials: z.array(z.object({ platform: socialPlatformSchema, handle: nonEmpty, url: z.url() })),
+  cv: z.object({ pdf: nonEmpty, preview: nonEmpty }).optional(),
+  seo: z.object({ title: nonEmpty.max(70), description: nonEmpty.max(165) }),
 });
 
 export const teamSchema = z
@@ -166,7 +147,9 @@ export const siteSchema = z.object({
     .object({ lines: z.array(nonEmpty).min(1).max(4), accent: nonEmpty })
     .refine((h) => h.lines.at(-1)?.includes(h.accent), "headline.accent must be in the last line"),
   subheadline: orTodo(nonEmpty),
-  description: orTodo(nonEmpty.max(160)),
+  /** Browser-tab and search title of the home page. */
+  title: nonEmpty.max(70),
+  description: orTodo(nonEmpty.max(165)),
   location: orTodo(nonEmpty),
   url: z.url(),
   themeColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
@@ -179,7 +162,9 @@ export const siteSchema = z.object({
     team: sectionSchema,
     services: sectionSchema.extend({ ledBy: nonEmpty }),
     process: sectionSchema,
+    questions: sectionSchema.extend({ items: z.array(z.object({ q: nonEmpty, a: nonEmpty })) }),
     contact: sectionSchema.extend({
+      peopleTitle: nonEmpty,
       emailLabel: nonEmpty,
       whatsappLabel: nonEmpty,
       emailTerm: nonEmpty,
@@ -196,18 +181,19 @@ export const siteSchema = z.object({
     whatsappMessage: nonEmpty,
     emailSubject: nonEmpty,
     breadcrumbTeam: nonEmpty,
-    currently: nonEmpty,
     about: nonEmpty,
-    skills: nonEmpty,
-    tools: nonEmpty,
-    experience: nonEmpty,
+    ventures: nonEmpty,
+    capabilities: nonEmpty,
     projects: nonEmpty,
-    projectsComing: nonEmpty,
+    experience: nonEmpty,
+    skills: nonEmpty,
+    cv: nonEmpty,
+    viewCv: nonEmpty,
+    downloadCv: nonEmpty,
+    questions: nonEmpty,
     ctaTitle: nonEmpty,
-    previous: nonEmpty,
-    next: nonEmpty,
+    ctaIntro: nonEmpty,
     allMembers: nonEmpty,
-    present: nonEmpty,
   }),
   notFound: z.object({
     pageTitle: nonEmpty,
@@ -221,6 +207,7 @@ export const siteSchema = z.object({
     openMenu: nonEmpty,
     menuTitle: nonEmpty,
     footerExplore: nonEmpty,
+    footerTeam: nonEmpty,
     footerContact: nonEmpty,
     whatsapp: nonEmpty,
     scrollCue: nonEmpty,
@@ -231,11 +218,10 @@ export const siteSchema = z.object({
     /** Digits only, international format, for https://wa.me/<number> */
     whatsapp: z.string().regex(/^\d{8,15}$/),
   }),
-  socials: z.array(z.object({ platform: socialPlatformSchema, url: z.url() })),
 });
 
-export type SkillLevel = z.infer<typeof skillLevelSchema>;
 export type Accent = z.infer<typeof accentSchema>;
+export type SocialPlatform = z.infer<typeof socialPlatformSchema>;
 export type TeamMember = z.infer<typeof teamMemberSchema>;
 export type Site = z.infer<typeof siteSchema>;
 export type Service = z.infer<typeof serviceSchema>;

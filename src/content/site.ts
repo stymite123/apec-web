@@ -17,9 +17,9 @@ export const site = siteSchema.parse({
   // DRAFT
   subheadline:
     "Five specialists, one standard. Search, AI agents, websites, mobile apps and brand design, each led by the person who actually does the work.",
-  // DRAFT
+  title: "APEC Digital — AI Agents, Websites, Apps, SEO & Design",
   description:
-    "APEC Digital is a five-person studio from Pakistan for SEO, AI agents, web development, mobile apps and brand design, working with clients worldwide.",
+    "Five specialists from Pakistan building AI agents, GoHighLevel automations, websites, mobile apps, SEO and brand design for clients worldwide. Meet the team.",
   location: "Pakistan · Remote · Worldwide",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   themeColor: "#0B1233",
@@ -42,6 +42,7 @@ export const site = siteSchema.parse({
     team: {
       id: "team",
       title: "The Five",
+      intro: "One specialist for each discipline. Open a profile, or message them directly.",
     },
     services: {
       id: "services",
@@ -52,11 +53,38 @@ export const site = siteSchema.parse({
       id: "process",
       title: "How we work",
     },
+    questions: {
+      id: "questions",
+      title: "Good to know",
+      items: [
+        {
+          q: "What is APEC Digital?",
+          a: "APEC Digital is a five-person digital studio from Pakistan. It builds AI agents and automations, websites, mobile apps, SEO and brand design for clients worldwide, and each discipline is led by the specialist who does the work.",
+        },
+        {
+          q: "Who founded APEC Digital?",
+          a: "Mustafa Ishaq, an AI engineer and automation expert, founded APEC Digital. The team is Mustafa Ishaq (AI agents and automation), Muhammad Huzaifa (SEO), Hamad Alam (websites), Mian Faizyab (mobile apps) and Abdur Rahman (graphic design).",
+        },
+        {
+          q: "Do you work with GoHighLevel?",
+          a: "Yes. Mustafa Ishaq builds pipelines, calendars, funnels and follow-up automations in GoHighLevel (GHL), and connects them to the other tools you use.",
+        },
+        {
+          q: "Can I talk to the person who will do the work?",
+          a: "Yes. Every member has their own page and their own WhatsApp number, so your first message goes straight to the specialist. If you are not sure who you need, write to the studio.",
+        },
+        {
+          q: "Do you work with clients outside Pakistan?",
+          a: "Yes. The studio works remotely with clients worldwide.",
+        },
+      ],
+    },
     contact: {
       id: "contact",
+      peopleTitle: "Or go straight to the specialist",
       title: "Bring your next build to APEC.",
       // DRAFT
-      intro: "Tell us what you’re building. Email or WhatsApp — whichever is easier for you.",
+      intro: "Tell us what you’re building. Email or WhatsApp, whichever is easier for you.",
       emailLabel: "Email us",
       whatsappLabel: "WhatsApp us",
       emailTerm: "Email",
@@ -65,24 +93,25 @@ export const site = siteSchema.parse({
     },
   },
   member: {
-    workWith: "Work with {name}",
+    workWith: "WhatsApp {name}",
     emailLabel: "Email",
     whatsappMessage:
       "Hi {name}, I found you on the APEC Digital website and I'd like to talk about a project.",
     emailSubject: "Project enquiry for {name}",
     breadcrumbTeam: "Team",
-    currently: "Currently",
     about: "About",
-    skills: "Skills",
-    tools: "Toolbelt",
+    ventures: "Building",
+    capabilities: "What {name} does",
+    projects: "Selected work",
     experience: "Experience",
-    projects: "Projects",
-    projectsComing: "More case studies coming.",
+    skills: "Skills",
+    cv: "Curriculum vitae",
+    viewCv: "Read the CV",
+    downloadCv: "Download PDF",
+    questions: "Questions",
     ctaTitle: "Have a project for {name}?",
-    previous: "Previous",
-    next: "Next",
-    allMembers: "All five",
-    present: "Present",
+    ctaIntro: "This goes straight to {name}, not to a form.",
+    allMembers: "Meet the others",
   },
   notFound: {
     pageTitle: "Page not found",
@@ -95,6 +124,7 @@ export const site = siteSchema.parse({
     openMenu: "Open menu",
     menuTitle: "Menu",
     footerExplore: "Explore",
+    footerTeam: "The five",
     footerContact: "Contact",
     whatsapp: "WhatsApp",
     scrollCue: "Scroll",
@@ -104,5 +134,4 @@ export const site = siteSchema.parse({
     phone: "+92 326 5698123",
     whatsapp: "923265698123",
   },
-  socials: [],
 });

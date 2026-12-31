@@ -1,6 +1,8 @@
+import { ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 
-import { LazyScene } from "@/components/showcase/LazyScene";
+import { SceneStage } from "@/components/showcase/SceneStage";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { getMember } from "@/content/team";
@@ -33,18 +35,14 @@ export function Services() {
             const lead = getMember(service.lead);
             return (
               <li key={service.slug} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-                <div
-                  aria-hidden
+                <SceneStage
+                  slug={service.slug}
                   className={cn(
-                    "relative flex h-[calc(500px*var(--z)+56px)] items-center justify-center overflow-hidden rounded-[28px] bg-[radial-gradient(130%_100%_at_50%_0%,#ffffff_0%,#e6e9ee_62%,#d9dde4_100%)] shadow-[inset_0_0_0_1px_rgb(14_18_32/0.05)] lg:col-span-7",
+                    "lg:col-span-7",
                     "[--z:0.44] min-[440px]:[--z:0.5] sm:[--z:0.74] md:[--z:0.9] lg:[--z:0.68] xl:[--z:0.94] 2xl:[--z:1]",
                     i % 2 === 1 && "lg:order-2",
                   )}
-                >
-                  <div className="[zoom:var(--z)]">
-                    <LazyScene slug={service.slug} />
-                  </div>
-                </div>
+                />
 
                 <div className="lg:col-span-5">
                   <h3 className="text-[clamp(2rem,3.3vw,3.3rem)] leading-[1] font-bold tracking-[-0.035em]">
@@ -54,22 +52,27 @@ export function Services() {
                     <p className="mt-5 max-w-[42ch] text-lead text-ink-600">{service.summary}</p>
                   )}
                   {lead && (
-                    <p className="mt-8 inline-flex items-center gap-3 rounded-full border border-ink/12 bg-white py-1.5 pr-5 pl-1.5 text-[14px] text-ink-600">
-                      {lead.portrait && (
-                        <span className="relative size-9 overflow-hidden rounded-full bg-paper">
-                          <Image
-                            src={lead.portrait.src}
-                            alt=""
-                            fill
-                            sizes="36px"
-                            className="object-cover object-top grayscale"
-                          />
-                        </span>
-                      )}
+                    <Link
+                      href={`/team/${lead.slug}`}
+                      className="group mt-8 inline-flex items-center gap-3 rounded-full border border-ink/12 bg-white py-1.5 pr-5 pl-1.5 text-[15px] text-ink-600 transition-colors duration-200 hover:border-ink/40"
+                    >
+                      <span className="relative size-9 overflow-hidden rounded-full bg-paper">
+                        <Image
+                          src={lead.portrait.src}
+                          alt=""
+                          fill
+                          sizes="36px"
+                          className="object-cover object-top"
+                        />
+                      </span>
                       <span>
                         {copy.ledBy} <span className="font-semibold text-ink">{lead.name}</span>
                       </span>
-                    </p>
+                      <ArrowRightIcon
+                        aria-hidden
+                        className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                      />
+                    </Link>
                   )}
                 </div>
               </li>

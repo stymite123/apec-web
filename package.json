@@ -17,8 +17,7 @@
     "framing": "node scripts/portrait-framing.mjs",
     "aura": "node scripts/aura-alpha.mjs",
     "render:layers": "node scripts/render-hero-layers.mjs",
-    "profile": "node scripts/profile/profile-home.mjs",
-    "optimize:home": "node scripts/optimize-home.mjs"
+    "profile": "node scripts/profile/profile-home.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

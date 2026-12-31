@@ -3,7 +3,6 @@ import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 import { isTodo } from "@/lib/todo";
 
-/** Icons use the default favicon until the designer's favicon set arrives (brief §6.1). */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: site.name,
@@ -13,6 +12,6 @@ export default function manifest(): MetadataRoute.Manifest {
     display: "standalone",
     background_color: site.themeColor,
     theme_color: site.themeColor,
-    icons: [{ src: "/favicon.ico", sizes: "any", type: "image/x-icon" }],
+    icons: [{ src: "/icon.png", sizes: "192x192", type: "image/png" }],
   };
 }

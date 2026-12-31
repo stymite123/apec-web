@@ -140,12 +140,12 @@ export function NavIsland({
       <div
         className={cn(
           "nav-in pointer-events-auto relative flex w-full items-center gap-1 pr-1.5 pl-4 transition-[height,gap] duration-300 ease-out-expo md:w-auto",
-          compact ? "h-12 md:gap-2" : "h-13 md:gap-4",
+          compact ? "h-13 md:gap-2" : "h-14 md:gap-4",
         )}
       >
         <span aria-hidden className="nav-shape" />
 
-        <Link href="/" className="nav-text relative flex items-center gap-2.5 py-2 pr-2">
+        <Link href="/" className="nav-text relative flex h-11 items-center gap-2.5 pr-2">
           {mark}
           <span className="type-ui text-[15px] whitespace-nowrap">{brand}</span>
         </Link>
@@ -167,7 +167,7 @@ export function NavIsland({
                     <Link
                       href={link.href}
                       aria-current={current ? "location" : undefined}
-                      className="relative flex h-10 items-center px-4 type-ui text-[14px] transition-colors duration-300"
+                      className="relative flex h-11 items-center px-4 type-ui text-[14px] transition-colors duration-300"
                       style={{ color: current ? "var(--nav-active-fg)" : "var(--nav-fg)" }}
                     >
                       {link.label}
@@ -182,7 +182,7 @@ export function NavIsland({
         <Link
           href={cta.href}
           aria-current={ctaCurrent ? "location" : undefined}
-          className="group relative ml-auto hidden h-10 items-center px-5 md:ml-2 md:flex"
+          className="group relative ml-auto hidden h-11 items-center px-5 md:ml-2 md:flex"
         >
           <span
             aria-hidden

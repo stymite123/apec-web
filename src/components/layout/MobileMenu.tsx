@@ -24,7 +24,7 @@ export function MobileMenu({ links, cta, labels }: MobileMenuProps) {
         <button
           type="button"
           aria-label={labels.openMenu}
-          className="group relative flex h-10 items-center gap-2 px-4"
+          className="group relative flex h-11 items-center gap-2 px-4"
         >
           <span aria-hidden className="nav-cta-shape" />
           <span className="relative type-ui text-[14px]" style={{ color: "var(--nav-cta-fg)" }}>

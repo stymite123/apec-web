@@ -1,8 +1,9 @@
 import Link from "next/link";
 
-import { Copy, Todo } from "@/components/dev/Todo";
+import { Copy } from "@/components/dev/Todo";
 import { FooterWordmark } from "@/components/layout/FooterWordmark";
 import { site } from "@/content/site";
+import { team } from "@/content/team";
 import { shouldRender } from "@/lib/todo";
 
 export function Footer() {
@@ -14,7 +15,7 @@ export function Footer() {
       <FooterWordmark text={site.shortName} />
 
       <div className="container-site grid gap-10 py-14 md:grid-cols-12">
-        <div className="space-y-2 md:col-span-6">
+        <div className="space-y-2 md:col-span-4">
           {shouldRender(site.expansion) && (
             <p className="max-w-sm text-lead text-star">
               <Copy value={site.expansion} />
@@ -27,7 +28,7 @@ export function Footer() {
           )}
         </div>
 
-        <nav aria-labelledby="footer-explore" className="md:col-span-3">
+        <nav aria-labelledby="footer-explore" className="md:col-span-2">
           <h2 id="footer-explore" className="type-ui text-[13px] text-star">
             {site.labels.footerExplore}
           </h2>
@@ -36,6 +37,24 @@ export function Footer() {
               <li key={item.href}>
                 <Link href={item.href} className="transition-colors hover:text-apricot">
                   {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-labelledby="footer-team" className="md:col-span-3">
+          <h2 id="footer-team" className="type-ui text-[13px] text-star">
+            {site.labels.footerTeam}
+          </h2>
+          <ul className="mt-3 space-y-1.5">
+            {team.map((member) => (
+              <li key={member.slug}>
+                <Link
+                  href={`/team/${member.slug}`}
+                  className="transition-colors hover:text-apricot"
+                >
+                  {member.name}
                 </Link>
               </li>
             ))}
@@ -68,11 +87,6 @@ export function Footer() {
                 {site.labels.whatsapp}
               </a>
             </li>
-            {site.socials.length === 0 && (
-              <li>
-                <Todo>TODO: social links</Todo>
-              </li>
-            )}
           </ul>
         </div>
       </div>
