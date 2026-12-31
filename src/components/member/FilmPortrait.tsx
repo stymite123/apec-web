@@ -84,7 +84,8 @@ export function FilmPortrait({
           src={poster}
           alt={alt}
           fill
-          priority
+          fetchPriority="high"
+          preload
           quality={85}
           sizes="(min-width: 768px) 82vw, 180vw"
           className="film-crop object-cover"

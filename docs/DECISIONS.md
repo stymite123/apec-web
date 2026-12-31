@@ -2,6 +2,26 @@
 
 Format: date · decision · why · alternatives rejected
 
+## 2026-12-31 · The rebuilt site: people first (Mustafa)
+
+Recorded from the branch `feat/people-first-search` (code comments in `src/content/team.ts` point here).
+
+- **Five people, each with their own page.** Every member has a page with their own WhatsApp number, profiles (Instagram, GitHub, website where they have one), moving portrait, capabilities, background and plain questions and answers. Contact details are each person's own and are shown on purpose. Facts come from each member's CV and from Mustafa's instructions; Mustafa Ishaq has no CV in the repo, so his page rests on the instructions alone.
+- **Mustafa Ishaq's page** names APEC Digital (founder) and Signalward (co-founder, "Launching soon", market research from public data, not a trading tool) and GoHighLevel as a skill.
+- **Home is the 3D opening, then the five.** The old hero, sky stage and the Three.js hero scene were removed; `src/components/intro` replaces them. It has a still logo served in the HTML, and with reduced motion or without WebGL that still is all there is. The manifesto text is in the HTML for readers and search engines.
+- **Search first.** Home and member pages are crawlable server-rendered HTML with schema.org data (`src/lib/structured-data.ts`: Organization, WebSite, Person, ProfilePage, BreadcrumbList, FAQ), one stable `@id` per person, a sitemap with portrait images, and `/llms.txt`.
+
+## 2026-12-31 · Loading policy for phones
+
+- **The 3D scene is imported only after the page has settled (3.5 s after load, then idle) or at the first touch, scroll or key press, whichever is first.** The still logo paints first. Why: the three.js chunk cost about 4.4 s of script time under phone throttling. Pixel ratio of the mark is capped at 1.25 on screens under 760 px. No device or Lighthouse detection.
+- **The opening still is fetched at high priority; team photos below the fold are lazy.**
+- **Portrait video** (`FilmPortrait`) is fetched only once the page has loaded and the portrait is on screen, never with reduced motion or data saving; a visitor's pause is remembered.
+- **Fonts:** Newsreader and Archivo stay preloaded. Not preloading Newsreader was tried and measured worse (first contentful paint 1.2 s to 2.7 s in the phone test), so it was reverted.
+
+## 2026-12-31 · Google ownership file must stay
+
+`public/googleb162bf75502ce950.html` must stay: removing it undoes the Google registration. It holds exactly one line and is not in the sitemap. `public/<32 hex>.txt` is the IndexNow key file; it also stays.
+
 
 
 ## 2026-11-02 · Fixing the shipped single-file build (Mustafa)
