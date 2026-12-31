@@ -155,8 +155,10 @@ export function IntroMotion() {
     addEventListener("pointermove", onPointer, { passive: true });
     document.addEventListener("visibilitychange", wake);
 
-    // three.js arrives after the page is readable; the still logo holds the place.
-    const cancel = whenIdle(() => {
+    // three.js (the costly chunk) is fetched once the page has settled, or at the first touch,
+    // scroll or key press, whichever comes first; the still logo holds the place until then.
+    const load = () => {
+      if (stopped || mark) return;
       import("./scene")
         .then(({ createMark, createSatin }) => {
           if (stopped) return;
@@ -169,11 +171,29 @@ export function IntroMotion() {
           wake();
         })
         .catch((error: unknown) => console.warn("3D opening unavailable, showing the logo", error));
-    });
+    };
+    const early = ["scroll", "touchstart", "pointerdown", "keydown"] as const;
+    let timer = 0;
+    let cancelIdle = () => {};
+    const settle = () => {
+      timer = window.setTimeout(() => (cancelIdle = whenIdle(load)), 3500);
+    };
+    const go = () => {
+      early.forEach((name) => removeEventListener(name, go));
+      clearTimeout(timer);
+      cancelIdle();
+      load();
+    };
+    early.forEach((name) => addEventListener(name, go, { passive: true, once: true }));
+    if (document.readyState === "complete") settle();
+    else addEventListener("load", settle, { once: true });
 
     return () => {
       stopped = true;
-      cancel();
+      early.forEach((name) => removeEventListener(name, go));
+      removeEventListener("load", settle);
+      clearTimeout(timer);
+      cancelIdle();
       cancelAnimationFrame(frame);
       seen.disconnect();
       removeEventListener("scroll", read);

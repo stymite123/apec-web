@@ -96,7 +96,6 @@ export function TeamSection() {
                         alt={portrait.alt}
                         fill
                         quality={85}
-                        loading="eager"
                         sizes="(min-width: 1024px) 20vw, (min-width: 768px) 24vw, 72vw"
                         className="team-photo object-cover object-top"
                       />
