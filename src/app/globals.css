@@ -3,6 +3,10 @@
 @import "shadcn/tailwind.css";
 
 /* Dark-first site: <html class="dark">. Kept so shadcn's dark: variants resolve. */
+/* Side by side needs width: a tablet or a monitor turned on its side keeps the phone's
+   layout, with the person centred above the text. */
+@custom-variant wide (@media (min-width: 768px) and (min-aspect-ratio: 1/1));
+@custom-variant tall (@media (width < 768px) or (aspect-ratio < 1/1));
 @custom-variant dark (&:is(.dark *));
 
 /* ---------------------------------------------------------------------------
@@ -376,6 +380,7 @@
   opacity: 1;
 }
 .intro-poster {
+  /* Matches the 3D logo's place in intro/scene.ts at each shape of screen. */
   right: 4%;
   bottom: 3%;
   width: min(62vw, 34svh);
@@ -390,6 +395,14 @@
     bottom: auto;
     width: min(44vw, 72svh);
     transform: translateY(-50%);
+  }
+}
+@media (min-width: 760px) and (max-aspect-ratio: 5/6) {
+  .intro-poster {
+    top: 70%;
+    right: 50%;
+    width: min(75vw, 48svh);
+    transform: translate(56%, -50%);
   }
 }
 [data-ready] .intro-poster {
@@ -442,14 +455,19 @@
   }
 }
 
-/* The moving portrait on member pages: melts into the page on the text side. */
+/* The moving portrait on member pages. The film is 16:9 and covers its box; --face is where
+   the person stands in it (0 to 1) and --at where they should stand in the box, so they are
+   centred at every shape of screen without the film's edge ever showing. */
 .film-portrait {
+  --at: 50cqw;
+  container-type: size;
   mask-image: linear-gradient(0deg, transparent, #000 45%);
 }
 .film-crop {
-  object-position: var(--focus) 30%;
+  --film: max(100cqw, 100cqh * 16 / 9);
+  object-position: clamp(100cqw - var(--film), var(--at) - var(--face) * var(--film), 0px) 30%;
 }
-@media (min-width: 768px) {
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
   .film-crop {
     object-position: var(--focus-wide) 30%;
   }
@@ -458,6 +476,62 @@
       linear-gradient(90deg, transparent 4%, rgb(0 0 0 / 0.35) 26%, #000 48%),
       linear-gradient(0deg, transparent 4%, #000 34%);
     mask-composite: intersect;
+  }
+}
+
+/* Card to page: the person you click grows into their own page (React's ViewTransition). */
+::view-transition-group(.person) {
+  animation-duration: 0.55s;
+  animation-timing-function: var(--ease-out-expo);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Scroll-driven, CSS only: the browser runs these off the main thread, and one that does
+   not know them shows the finished state. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* The film comes closer and dims as you leave it. */
+    .film-portrait .film-crop {
+      animation: film-leave linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+    /* The story lights up as you read down. */
+    .read-word {
+      animation: read-word linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 38%;
+    }
+    /* What this person does, passing by with the scroll. */
+    .pass-by {
+      animation: pass-by linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes film-leave {
+  to {
+    scale: 1.14;
+    filter: brightness(0.35);
+  }
+}
+@keyframes read-word {
+  from {
+    opacity: 0.5;
+  }
+}
+@keyframes pass-by {
+  from {
+    transform: translateX(6%);
+  }
+  to {
+    transform: translateX(-45%);
   }
 }
 
@@ -494,6 +568,19 @@
     overflow: visible;
     max-width: 1440px;
     margin-inline: auto;
+  }
+}
+/* A tall screen has the height for bigger cards: three, then two. */
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .team-row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 3rem;
+  }
+  .team-card {
+    grid-column: span 2;
+  }
+  .team-card:nth-child(4) {
+    grid-column: 2 / span 2;
   }
 }
 

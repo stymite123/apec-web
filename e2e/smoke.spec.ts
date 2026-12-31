@@ -252,6 +252,111 @@ test("without scripts every step can be read and nothing is an empty scroll", as
   await context.close();
 });
 
+test("on a tall screen every person stands in the middle of their film", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-1440", "sets its own size");
+  await page.setViewportSize({ width: 1080, height: 1793 });
+  for (const [slug] of PEOPLE) {
+    await page.goto(`/team/${slug}`);
+    // Where the face lands across the box, from the crop the browser really applied.
+    const at = await page.locator("img.film-crop").evaluate((img) => {
+      const box = img.getBoundingClientRect();
+      const style = getComputedStyle(img);
+      const film = Math.max(box.width, (box.height * 16) / 9);
+      const face = Number(style.getPropertyValue("--face"));
+      const probe = document.createElement("div");
+      probe.style.cssText = `position:absolute;visibility:hidden;margin-left:${style.objectPosition.replace(/ [^ ]+$/, "")}`;
+      img.parentElement!.append(probe);
+      const left = parseFloat(getComputedStyle(probe).marginLeft);
+      probe.remove();
+      return (left + face * film) / box.width;
+    });
+    expect(at, slug).toBeGreaterThan(0.45);
+    expect(at, slug).toBeLessThan(0.55);
+  }
+});
+
+test("a card opens its person, and the arrow keys walk through the five", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.goto("/");
+  await page.locator("#team").scrollIntoViewIfNeeded();
+  await page.locator('#team a[href="/team/mustafa-ishaq"]').click();
+  await expect(page).toHaveURL(/mustafa-ishaq$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Mustafa Ishaq");
+  await page.keyboard.press("ArrowRight");
+  await expect(page).toHaveURL(/hamad-alam$/);
+  await page.keyboard.press("ArrowLeft");
+  await expect(page).toHaveURL(/mustafa-ishaq$/);
+  expect(errors).toEqual([]);
+});
+
+test("the arrow keys leave a visitor's text cursor alone", async ({ page }) => {
+  // The scripts are held back until the cursor is placed, so it is there before they start.
+  let release = () => {};
+  const placed = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/_next/static/**/*.js", async (route) => {
+    await placed;
+    await route.continue();
+  });
+  await page.goto("/team/mustafa-ishaq", { waitUntil: "commit" });
+  await page
+    .locator("article h2")
+    .first()
+    .evaluate((h2) => getSelection()!.collapse(h2, 0));
+  release();
+  await expect(page.getByRole("button", { name: "Share this page" })).toBeAttached();
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(600);
+  await expect(page).toHaveURL(/mustafa-ishaq$/);
+  expect(await page.evaluate(() => getSelection()!.rangeCount)).toBe(1);
+});
+
+test("the band of skills moves with the scroll", async ({ page }) => {
+  await page.goto("/team/mustafa-ishaq");
+  const moves = await page.evaluate(
+    () =>
+      CSS.supports("animation-timeline: view()") &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const band = page.locator(".pass-by");
+  const at = async (share: number) => {
+    await band.evaluate((el, s) => {
+      const top = el.getBoundingClientRect().top + scrollY;
+      scrollTo({ top: top - innerHeight * s, behavior: "instant" });
+    }, share);
+    await page.waitForTimeout(200);
+    return (await band.boundingBox())!.x;
+  };
+  const moved = (await at(0.8)) - (await at(0.3));
+  if (moves) expect(moved).toBeGreaterThan(100);
+  else expect(moved).toBe(0);
+});
+
+test("Share gives the address when the browser refuses to copy it", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "share", { value: undefined });
+    navigator.clipboard.writeText = () => Promise.reject(new DOMException("no", "NotAllowedError"));
+  });
+  await page.goto("/team/mustafa-ishaq");
+  const shown = page.waitForEvent("dialog");
+  const click = page.getByRole("button", { name: "Share this page" }).click();
+  const dialog = await shown;
+  expect(dialog.defaultValue()).toMatch(/\/team\/mustafa-ishaq$/);
+  await dialog.dismiss();
+  await click;
+});
+
+test("Save contact gives that person's own number", async ({ request }) => {
+  for (const [slug, name, whatsapp] of PEOPLE) {
+    const response = await request.get(`/team/${slug}/contact.vcf`);
+    expect(response.headers()["content-type"]).toContain("text/vcard");
+    const card = await response.text();
+    expect(card).toContain(`FN:${name}\r\n`);
+    expect(card).toContain(`TEL;TYPE=CELL:+${whatsapp}\r\n`);
+  }
+});
+
 test("a CV downloads under the person's name", async ({ page }) => {
   await page.goto("/team/hamad-alam");
   const [download] = await Promise.all([

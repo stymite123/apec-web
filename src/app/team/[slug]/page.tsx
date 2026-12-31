@@ -4,17 +4,20 @@ import {
   FileTextIcon,
   MailIcon,
   MessageCircleIcon,
+  UserPlusIcon,
 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { CSSProperties, ReactNode } from "react";
+import { ViewTransition, type CSSProperties, type ReactNode } from "react";
 
 import { FilmPortrait } from "@/components/member/FilmPortrait";
+import { MemberKeys, ShareButton } from "@/components/member/MemberTools";
 import { Questions } from "@/components/sections/Questions";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SceneStage } from "@/components/showcase/SceneStage";
+import { LocalTime } from "@/components/ui/local-time";
 import { ShapeLink } from "@/components/ui/shape-link";
 import { SocialIcon } from "@/components/ui/social-links";
 import type { Accent } from "@/content/schema";
@@ -75,6 +78,11 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
   const name = callName(member);
   const words = member.name.split(" ");
   const others = team.filter((m) => m.slug !== member.slug);
+  const place = team.indexOf(member);
+  const beside = (step: number) =>
+    `/team/${team[(place + step + team.length) % team.length]!.slug}`;
+  const quiet =
+    "inline-flex min-h-11 items-center gap-2 text-star/75 hover:text-star hover:underline";
   const fill = (template: string) => fillName(template, name);
 
   const facts = [
@@ -107,13 +115,15 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
   return (
     <article style={{ "--who": ACCENT[member.accent] } as CSSProperties}>
       <JsonLd data={profileGraph(member)} />
+      <MemberKeys previous={beside(-1)} next={beside(1)} />
 
       <header
         data-theme="mono"
-        className="relative isolate -mt-(--nav-height) overflow-hidden bg-studio-950 pt-[46svh] md:flex md:min-h-svh md:flex-col md:justify-end md:pt-(--nav-height)"
+        className="relative isolate -mt-(--nav-height) overflow-hidden bg-studio-950 pt-[46svh] wide:flex wide:min-h-svh wide:flex-col wide:justify-end wide:pt-(--nav-height)"
       >
         <FilmPortrait
           {...member.film}
+          name={`person-${member.slug}`}
           alt={`${member.name}, ${member.role}`}
           labels={{ play: "Play the portrait", pause: "Pause the portrait" }}
         />
@@ -129,7 +139,11 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
               "leading-[0.86]",
             )}
           >
-            {words.slice(0, -1).join(" ")} <span className="block">{words.at(-1)}</span>
+            {[words.slice(0, -1).join(" "), words.at(-1)].map((part, i) => (
+              <span key={part} className="hero-line" style={{ "--i": i * 2 } as CSSProperties}>
+                <span>{part} </span>
+              </span>
+            ))}
           </h1>
           <p className="mt-6 text-[19px] font-medium text-(--who) md:text-[22px]">{member.role}</p>
           <p className="mt-3 max-w-[38ch] text-lead text-star/85">{member.headline}</p>
@@ -155,7 +169,11 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
             <Heading id="about">{copy.about}</Heading>
           </div>
           <p className="max-w-[36ch] type-serif text-[clamp(1.5rem,2.3vw,2.25rem)] leading-[1.35] tracking-[-0.015em] text-star/90 sm:max-w-[46ch] lg:col-span-8">
-            {member.bio}
+            {member.bio.split(" ").map((word, i) => (
+              <span key={i} className="read-word">
+                {word}{" "}
+              </span>
+            ))}
           </p>
         </div>
 
@@ -191,6 +209,16 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
           </div>
         )}
       </section>
+
+      <p
+        aria-hidden
+        data-theme="mono"
+        className="overflow-clip bg-studio-950 pb-20 type-serif text-[clamp(4.5rem,15vw,13rem)] leading-none whitespace-nowrap text-(--who) select-none md:pb-28"
+      >
+        <span className="pass-by inline-block">
+          {member.capabilities.map((item) => item.title).join("  /  ")}
+        </span>
+      </p>
 
       <section
         data-theme="paper"
@@ -361,13 +389,27 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
             </a>
           </p>
           <div className="mt-8">{contactButtons}</div>
-          <a
-            href={`mailto:${site.contact.email}?subject=${encodeURIComponent(fill(copy.emailSubject))}`}
-            className="mt-6 inline-flex min-h-11 items-center gap-2 text-star/75 hover:text-star hover:underline"
-          >
-            <MailIcon aria-hidden className="size-4.5" />
-            {site.contact.email}
-          </a>
+          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2">
+            <a
+              href={`mailto:${site.contact.email}?subject=${encodeURIComponent(fill(copy.emailSubject))}`}
+              className={quiet}
+            >
+              <MailIcon aria-hidden className="size-4.5" />
+              {site.contact.email}
+            </a>
+            <a href={`/team/${member.slug}/contact.vcf`} className={quiet}>
+              <UserPlusIcon aria-hidden className="size-4.5" />
+              {copy.saveContact}
+            </a>
+            <ShareButton
+              title={`${member.name}, ${member.role}`}
+              labels={{ share: copy.share, copied: copy.copied }}
+              className={quiet}
+            />
+          </div>
+          <p className="mt-6 min-h-6 text-[15px] text-star/60">
+            <LocalTime template={copy.localTime} />
+          </p>
         </div>
       </section>
 
@@ -382,15 +424,17 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
             {others.map((other) => (
               <li key={other.slug}>
                 <Link href={`/team/${other.slug}`} className="group block">
-                  <span className="relative block aspect-4/5 overflow-hidden rounded-[10px] bg-studio-900">
-                    <Image
-                      src={other.portrait.src}
-                      alt={other.portrait.alt}
-                      fill
-                      sizes="(min-width: 1024px) 22vw, 46vw"
-                      className="object-cover object-top transition-transform duration-500 ease-out-expo group-hover:scale-[1.02]"
-                    />
-                  </span>
+                  <ViewTransition name={`person-${other.slug}`} share="person" default="none">
+                    <span className="relative block aspect-4/5 overflow-hidden rounded-[10px] bg-studio-900">
+                      <Image
+                        src={other.portrait.src}
+                        alt={other.portrait.alt}
+                        fill
+                        sizes="(min-width: 1024px) 22vw, 46vw"
+                        className="object-cover object-top transition-transform duration-500 ease-out-expo group-hover:scale-[1.02]"
+                      />
+                    </span>
+                  </ViewTransition>
                   <span className="mt-4 block type-serif text-[22px] leading-tight group-hover:underline">
                     {other.name}
                   </span>

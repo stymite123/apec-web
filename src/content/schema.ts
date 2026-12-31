@@ -69,12 +69,13 @@ export const teamMemberSchema = z.object({
   bio: wordCount(50, 120),
   accent: accentSchema,
   portrait: z.object({ src: nonEmpty, alt: nonEmpty }),
-  /** The moving portrait and its first frame; the crop's object-position x in percent, on
-   * phones (`focus`: centres the face) and wide screens (`focusWide`: clears the name). */
+  /** The moving portrait and its first frame. `face`: where the face is across the film, 0 to 1
+   * (it is centred on phones and tall screens). `focusWide`: the crop's object-position x in
+   * percent on wide screens, where it clears the name. */
   film: z.object({
     video: nonEmpty,
     poster: nonEmpty,
-    focus: z.number().min(0).max(100),
+    face: z.number().min(0).max(1),
     focusWide: z.number().min(0).max(100),
   }),
   location: nonEmpty,
@@ -198,6 +199,10 @@ export const siteSchema = z.object({
     ctaTitle: nonEmpty,
     ctaIntro: nonEmpty,
     allMembers: nonEmpty,
+    saveContact: nonEmpty,
+    share: nonEmpty,
+    copied: nonEmpty,
+    localTime: nonEmpty,
   }),
   notFound: z.object({
     pageTitle: nonEmpty,

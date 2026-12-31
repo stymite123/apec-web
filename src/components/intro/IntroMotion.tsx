@@ -92,12 +92,14 @@ export function IntroMotion() {
       // The chips float in, then line up under the last statement.
       const { innerWidth: w, innerHeight: h } = window;
       const phone = w < 760;
+      // Five chips in one line need about 1,200 px.
+      const stacked = w < 1200;
       const line = smooth(ramp(t, 0.74, 0.86));
       const show = ramp(t, 0.535, 0.57);
       chips.forEach((chip, i) => {
         const [x, y] = phone ? CHIPS_PHONE[i]! : CHIPS[i]!;
         const tilt = phone ? 0 : CHIPS[i]![2];
-        const row = phone
+        const row = stacked
           ? {
               x: i === 4 ? 0 : ((i % 2) - 0.5) * w * 0.44,
               y: h * (0.12 + 0.075 * Math.floor(i / 2)),

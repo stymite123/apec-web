@@ -113,6 +113,10 @@ export const site = siteSchema.parse({
     ctaTitle: "Have a project for {name}?",
     ctaIntro: "This goes straight to {name}, not to a form.",
     allMembers: "Meet the others",
+    saveContact: "Save contact",
+    share: "Share this page",
+    copied: "Link copied",
+    localTime: "It’s {time} in Pakistan now",
   },
   notFound: {
     pageTitle: "Page not found",

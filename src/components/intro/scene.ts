@@ -272,18 +272,22 @@ export function createMark(host: HTMLElement) {
     }
     cleared = false;
 
+    // A tall screen (phone, or a monitor turned on its side) has its free space below the text.
+    const tall = width >= 760 && height > width * 1.2;
     const phone = width < 760;
     const stage = Math.max(height, phone ? 740 : 560);
     const size =
       ((phone
         ? Math.min(0.65 * width, 300, 0.32 * height)
-        : Math.min(0.37 * width, 560, 0.53 * height)) /
+        : tall
+          ? Math.min(0.62 * width, 0.4 * height)
+          : Math.min(0.37 * width, 560, 0.53 * height)) /
         height) *
       (VIEW_HEIGHT / 3.2);
     mark.position.copy(
       toWorld(
-        (phone ? 0.6 : 0.755) * width,
-        phone ? Math.min(stage - 155, height - 125) : 0.5 * height,
+        (phone ? 0.6 : tall ? 0.56 : 0.755) * width,
+        phone ? Math.min(stage - 155, height - 125) : (tall ? 0.7 : 0.5) * height,
       ),
     );
     mark.position.y += 0.025 * Math.sin(0.65 * time) * (1 - ramp(t, 0.04, 0.14));

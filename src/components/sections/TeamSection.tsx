@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties } from "react";
+import { ViewTransition, type CSSProperties } from "react";
 
 import { TeamReveal } from "@/components/sections/TeamReveal";
 import { portraitFraming } from "@/content/framing";
@@ -88,39 +88,41 @@ export function TeamSection() {
               style={{ "--order": order } as CSSProperties}
             >
               <Link href={`/team/${member.slug}`} className="team-link group block rounded-[8px]">
-                <div className="team-lift relative">
-                  <div className="team-frame [container-type:size] relative aspect-[3/4] overflow-hidden rounded-[8px] bg-studio-900">
-                    <div className={style ? "absolute" : "absolute inset-0"} style={style}>
-                      <Image
-                        src={hasCutout ? cutout : portrait.src}
-                        alt={portrait.alt}
-                        fill
-                        quality={85}
-                        sizes="(min-width: 1024px) 20vw, (min-width: 768px) 24vw, 72vw"
-                        className="team-photo object-cover object-top"
+                <ViewTransition name={`person-${member.slug}`} share="person" default="none">
+                  <div className="team-lift relative">
+                    <div className="team-frame [container-type:size] relative aspect-[3/4] overflow-hidden rounded-[8px] bg-studio-900">
+                      <div className={style ? "absolute" : "absolute inset-0"} style={style}>
+                        <Image
+                          src={hasCutout ? cutout : portrait.src}
+                          alt={portrait.alt}
+                          fill
+                          quality={85}
+                          sizes="(min-width: 768px) and (max-aspect-ratio: 1/1) 32vw, (min-width: 1024px) 20vw, (min-width: 768px) 24vw, 72vw"
+                          className="team-photo object-cover object-top"
+                        />
+                        {hasCutout &&
+                          [0, 1].map((level) => (
+                            <Image
+                              key={level}
+                              src={`/team/pixel/${member.slug}-${level}.png`}
+                              alt=""
+                              aria-hidden
+                              fill
+                              unoptimized
+                              data-level={level}
+                              className="team-pixel object-cover object-top"
+                            />
+                          ))}
+                      </div>
+                      {/* Fades every crop edge into the card (some photos end above its foot). */}
+                      <div
+                        aria-hidden
+                        className="absolute inset-x-0 bottom-0 h-[38%] bg-linear-to-t from-studio-900 from-[18%] to-transparent"
                       />
-                      {hasCutout &&
-                        [0, 1].map((level) => (
-                          <Image
-                            key={level}
-                            src={`/team/pixel/${member.slug}-${level}.png`}
-                            alt=""
-                            aria-hidden
-                            fill
-                            unoptimized
-                            data-level={level}
-                            className="team-pixel object-cover object-top"
-                          />
-                        ))}
+                      <span aria-hidden className="team-edge absolute inset-0 rounded-[8px]" />
                     </div>
-                    {/* Fades every crop edge into the card (some photos end above its foot). */}
-                    <div
-                      aria-hidden
-                      className="absolute inset-x-0 bottom-0 h-[38%] bg-linear-to-t from-studio-900 from-[18%] to-transparent"
-                    />
-                    <span aria-hidden className="team-edge absolute inset-0 rounded-[8px]" />
                   </div>
-                </div>
+                </ViewTransition>
                 <div className="team-caption mt-4">
                   <p className="team-name type-serif text-[clamp(1.4rem,1.75vw,1.8rem)] leading-[1.1] text-balance text-silver-100 transition-colors duration-200">
                     {member.name}

@@ -2,6 +2,17 @@
 
 Format: date · decision · why · alternatives rejected
 
+## 2027-01-01 · Tall screens, and the second round (Mustafa)
+
+Mustafa's monitor stands upright (1080 × 1793): the wide layout pushed three of the five out of
+their own film. `wide:` / `tall:` (globals.css) now decide side-by-side layouts by shape, not width
+alone, and `face` in content/team.ts centres each person exactly at any size. Added at his request
+("go overboard"): the clicked card grows into its page (React `ViewTransition`, no package), names
+rise in, the film recedes and the story lights up with the scroll (CSS scroll timelines; browsers
+without them show the finished page), a passing band of what each person does, Save contact
+(vCard), Share, the time in Pakistan, and arrow keys between the five. All of it respects reduced
+motion.
+
 ## 2027-01-01 · Codex review of the rebuilt site, and what changed
 
 Codex reviewed `main...fb878f5` and answered "fix first". Fixed: the site address defaults to

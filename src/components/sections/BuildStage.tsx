@@ -225,26 +225,26 @@ export function BuildStage({
       className="relative overflow-x-clip bg-graphite-950 text-graphite-100 defer-render [--defer-h:440svh]"
     >
       <div data-track className="relative h-[440svh] motion-reduce:h-auto">
-        <div className="sticky top-0 grid h-svh min-h-[640px] grid-rows-[auto_1fr_auto] overflow-hidden pt-[calc(var(--nav-height)+1.5rem)] motion-reduce:relative motion-reduce:h-auto md:grid-cols-12 md:grid-rows-1 md:items-start">
+        <div className="sticky top-0 grid h-svh min-h-[640px] grid-rows-[auto_1fr_auto] overflow-hidden pt-[calc(var(--nav-height)+1.5rem)] motion-reduce:relative motion-reduce:h-auto wide:grid-cols-12 wide:grid-rows-1 wide:items-start">
           {/* Drafting grid */}
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgb(255_255_255/0.035)_1px,transparent_1px),linear-gradient(90deg,rgb(255_255_255/0.035)_1px,transparent_1px)] [mask-image:radial-gradient(80%_70%_at_60%_50%,black,transparent)] bg-size-[44px_44px]"
           />
 
-          <div className="relative z-10 px-5 md:col-span-5 md:col-start-1 md:row-start-1 md:self-start md:pt-[min(1.5rem,2svh)] md:pl-10 lg:pl-14">
+          <div className="relative z-10 px-5 lg:pl-14 wide:col-span-5 wide:col-start-1 wide:row-start-1 wide:self-start wide:pt-[min(1.5rem,2svh)] wide:pl-10">
             <h2
               id={`${id}-title`}
               className="type-display text-[clamp(2.5rem,min(6vw,9svh),6.5rem)] leading-[0.84]"
             >
               {title}
             </h2>
-            <ol className="mt-5 grid md:mt-[min(1.75rem,3svh)] md:gap-[min(1.5rem,2.6svh)]">
+            <ol className="mt-5 grid wide:mt-[min(1.75rem,3svh)] wide:gap-[min(1.5rem,2.6svh)]">
               {steps.map((step, i) => (
                 <li
                   key={step.title}
                   data-step
-                  className="group relative flex gap-4 transition-opacity duration-500 data-[state=done]:opacity-55 data-[state=upcoming]:opacity-25 max-md:data-state:col-start-1 max-md:data-state:row-start-1 max-md:data-[state=done]:opacity-0 max-md:data-[state=done]:duration-0 max-md:data-[state=upcoming]:opacity-0 max-md:data-[state=upcoming]:duration-0"
+                  className="group relative flex gap-4 transition-opacity duration-500 data-[state=done]:opacity-55 data-[state=upcoming]:opacity-25 tall:data-state:col-start-1 tall:data-state:row-start-1 tall:data-[state=done]:opacity-0 tall:data-[state=done]:duration-0 tall:data-[state=upcoming]:opacity-0 tall:data-[state=upcoming]:duration-0"
                 >
                   <span className="flex size-[clamp(36px,5.4svh,48px)] shrink-0 items-center justify-center bg-graphite-100 type-display text-[clamp(16px,2.4svh,20px)] text-graphite-950 transition-colors duration-500 clip-hex group-data-[state=current]:bg-apricot">
                     {i + 1}
@@ -267,7 +267,7 @@ export function BuildStage({
           {/* Isometric stage */}
           <div
             aria-hidden
-            className="relative row-start-2 flex items-center justify-center [--z:0.5] [--zh:1.04] sm:[--z:0.7] md:col-span-7 md:col-start-6 md:row-start-1 md:h-full md:self-center md:[--z:0.72] lg:[--z:0.9] xl:[--z:1.04] [@media(max-height:680px)]:[--zh:0.64] [@media(min-height:681px)_and_(max-height:780px)]:[--zh:0.76] [@media(min-height:781px)_and_(max-height:900px)]:[--zh:0.9]"
+            className="relative row-start-2 flex items-center justify-center [--z:0.5] [--zh:1.04] sm:[--z:0.7] lg:[--z:0.9] xl:[--z:1.04] wide:col-span-7 wide:col-start-6 wide:row-start-1 wide:h-full wide:self-center wide:[--z:0.72] [@media(max-height:680px)]:[--zh:0.64] [@media(min-height:681px)_and_(max-height:780px)]:[--zh:0.76] [@media(min-height:781px)_and_(max-height:900px)]:[--zh:0.9] [@media(min-width:768px)_and_(max-aspect-ratio:1/1)]:[--z:1.35] [@media(min-width:768px)_and_(max-aspect-ratio:1/1)]:[--zh:1.35]"
           >
             <div className="relative h-[580px] w-[720px] [zoom:min(var(--z),var(--zh))]">
               {/* Tilt (static) and turn (animated) on separate elements: GSAP writes

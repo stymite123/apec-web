@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { Copy } from "@/components/dev/Todo";
 import { FooterWordmark } from "@/components/layout/FooterWordmark";
+import { LocalTime } from "@/components/ui/local-time";
 import { site } from "@/content/site";
 import { team } from "@/content/team";
 import { shouldRender } from "@/lib/todo";
@@ -108,7 +109,7 @@ export function Footer() {
           </p>
           {shouldRender(site.location) && (
             <p>
-              <Copy value={site.location} />
+              <Copy value={site.location} /> <LocalTime template="· {time}" />
             </p>
           )}
         </div>

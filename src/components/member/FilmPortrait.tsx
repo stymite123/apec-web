@@ -2,7 +2,7 @@
 
 import { PauseIcon, PlayIcon } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, ViewTransition, type CSSProperties } from "react";
 
 const KEY = "apec:portrait-motion";
 
@@ -12,16 +12,19 @@ const KEY = "apec:portrait-motion";
  * The visitor's pause choice is remembered.
  */
 export function FilmPortrait({
+  name,
   video,
   poster,
-  focus,
+  face,
   focusWide,
   alt,
   labels,
 }: {
+  /** Shared with this person's card elsewhere, so the one becomes the other. */
+  name: string;
   video: string;
   poster: string;
-  focus: number;
+  face: number;
   focusWide: number;
   alt: string;
   labels: { play: string; pause: string };
@@ -73,41 +76,43 @@ export function FilmPortrait({
     else play();
   };
 
-  const place = { "--focus": `${focus}%`, "--focus-wide": `${focusWide}%` } as CSSProperties;
+  const place = { "--face": face, "--focus-wide": `${focusWide}%` } as CSSProperties;
   return (
     <>
-      <div
-        className="film-portrait absolute inset-x-0 top-0 h-[64svh] md:inset-y-0 md:right-0 md:left-auto md:h-full md:w-[82%]"
-        style={place}
-      >
-        <Image
-          src={poster}
-          alt={alt}
-          fill
-          fetchPriority="high"
-          preload
-          quality={85}
-          sizes="(min-width: 768px) 82vw, 180vw"
-          className="film-crop object-cover"
-        />
-        <video
-          ref={ref}
-          muted
-          loop
-          playsInline
-          preload="none"
-          aria-hidden
-          onPlaying={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          className="film-crop absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-700 data-[on=true]:opacity-100"
-          data-on={playing}
-        />
-      </div>
+      <ViewTransition name={name} share="person" default="none">
+        <div
+          className="film-portrait absolute inset-x-0 top-0 h-[64svh] wide:inset-y-0 wide:right-0 wide:left-auto wide:h-full wide:w-[82%]"
+          style={place}
+        >
+          <Image
+            src={poster}
+            alt={alt}
+            fill
+            fetchPriority="high"
+            preload
+            quality={85}
+            sizes="(min-width: 768px) 82vw, 180vw"
+            className="film-crop object-cover"
+          />
+          <video
+            ref={ref}
+            muted
+            loop
+            playsInline
+            preload="none"
+            aria-hidden
+            onPlaying={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            className="film-crop absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-700 data-[on=true]:opacity-100"
+            data-on={playing}
+          />
+        </div>
+      </ViewTransition>
       <button
         type="button"
         onClick={toggle}
         aria-label={playing ? labels.pause : labels.play}
-        className="absolute top-[calc(64svh-4rem)] right-4 z-20 grid size-11 place-items-center rounded-full border border-white/20 bg-studio-950/50 text-white transition-colors duration-200 hover:bg-studio-950/80 md:top-auto md:right-12 md:bottom-36"
+        className="absolute top-[calc(64svh-4rem)] right-4 z-20 grid size-11 place-items-center rounded-full border border-white/20 bg-studio-950/50 text-white transition-colors duration-200 hover:bg-studio-950/80 wide:top-auto wide:right-12 wide:bottom-36"
       >
         {playing ? (
           <PauseIcon aria-hidden className="size-4" />
