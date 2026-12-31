@@ -4,9 +4,9 @@ import { teamSchema, type SocialPlatform } from "./schema";
  * The five. Facts only, from each member's CV and Mustafa's instructions of 2026-12-31
  * (DECISIONS). Contact details are each person's own and are shown on purpose.
  */
-const portrait = (slug: string, name: string) => ({
+const portrait = (slug: string, name: string, role: string) => ({
   src: `/team/${slug}.jpg`,
-  alt: `Portrait of ${name}`,
+  alt: `${name}, ${role}`,
 });
 
 const instagram = (handle: string) => ({
@@ -42,7 +42,7 @@ export const team = teamSchema
       headline: "Search visibility you can measure, from first audit to final report.",
       bio: "Muhammad Huzaifa leads search at APEC Digital. The work covers the whole of SEO: finding the words customers really use, fixing the pages that should answer them, clearing the technical faults that hold a site back, and earning links that count. Two years as an SEO specialist at SA Digital, including work with international companies, shaped the habit behind it all: turn the data into a clear report, then do what the report says.",
       accent: "silver",
-      portrait: portrait("muhammad-huzaifa", "Muhammad Huzaifa"),
+      portrait: portrait("muhammad-huzaifa", "Muhammad Huzaifa", "SEO & ML Engineer"),
       film: { video: "/a/516f44a2a3.mp4", poster: "/a/8297fd8903.jpg", focus: 50, focusWide: 12 },
       location: "Charsadda, Pakistan",
       whatsapp: "923144116099",
@@ -129,7 +129,7 @@ export const team = teamSchema
       headline: "AI agents, automations, websites and apps that take work off your team.",
       bio: "Mustafa Ishaq is an AI engineer, automation expert and founder. He started APEC Digital to put five specialists behind one standard, and he is a co-founder of Signalward, a market research product that is launching soon. His work is practical: AI agents that answer, sort and follow up, GoHighLevel systems that keep every lead moving, and the websites and apps that sit around them. He also works as an AI engineer for a bank in the United States, and takes on freelance and contract projects for clients anywhere.",
       accent: "brand",
-      portrait: portrait("mustafa-ishaq", "Mustafa Ishaq"),
+      portrait: portrait("mustafa-ishaq", "Mustafa Ishaq", "AI Engineer & Automation Expert"),
       film: { video: "/a/8305ee3735.mp4", poster: "/a/4428ffc624.jpg", focus: 54, focusWide: 54 },
       location: "Pakistan",
       whatsapp: "923165792776",
@@ -250,7 +250,7 @@ export const team = teamSchema
       headline: "Websites that load fast, read clearly and are easy to keep up to date.",
       bio: "Hamad Alam builds the websites at APEC Digital. A full-stack developer since 2022, Hamad works across the whole stack: responsive interfaces in React and Next.js, APIs in Node.js, and databases from PostgreSQL to MongoDB. The aim is the same on every project: turn an idea into a site that looks clean, runs smoothly and is easy for people to use. A second role in digital marketing adds SEO and analytics to the build.",
       accent: "ice",
-      portrait: portrait("hamad-alam", "Hamad Alam"),
+      portrait: portrait("hamad-alam", "Hamad Alam", "Web Developer"),
       film: { video: "/a/c4666fb550.mp4", poster: "/a/474ea38dfd.jpg", focus: 78, focusWide: 70 },
       location: "Charsadda, Pakistan",
       whatsapp: "923288559926",
@@ -379,7 +379,7 @@ export const team = teamSchema
       headline: "Mobile apps, from first prototype to release.",
       bio: "Mian Faizyab builds the mobile apps at APEC Digital. A computer science graduate, Faizyab works in Flutter, Dart, Kotlin and Java, and brings a second skill that few app developers have: machine learning. The final-year project trained deep learning models to find deforestation in satellite images. The focus is on clean code, working closely with the people who will use the app, and improving the build with every version.",
       accent: "cobalt",
-      portrait: portrait("mian-faizyab", "Mian Faizyab"),
+      portrait: portrait("mian-faizyab", "Mian Faizyab", "App Developer"),
       film: { video: "/a/4a9e670b38.mp4", poster: "/a/6eef4dc7c5.jpg", focus: 56, focusWide: 34 },
       location: "Peshawar, Pakistan",
       whatsapp: "923038654840",
@@ -459,7 +459,7 @@ export const team = teamSchema
       headline: "Brand and graphic design that keep every touchpoint consistent.",
       bio: "Abdur Rahman designs what people see first. The work runs from brand identity and social media design to posters, thumbnails and promotional graphics, backed by more than four years of photo retouching, colour grading and video editing in Premiere Pro and CapCut. The style is clean and modern, and the test is simple: every piece should look like it belongs to the same brand, wherever it appears.",
       accent: "wine",
-      portrait: portrait("abdur-rahman", "Abdur Rahman"),
+      portrait: portrait("abdur-rahman", "Abdur Rahman", "Graphic Designer"),
       film: { video: "/a/c257a3e3f0.mp4", poster: "/a/38f8630d1f.jpg", focus: 56, focusWide: 40 },
       location: "Peshawar, Pakistan",
       whatsapp: "923085388563",

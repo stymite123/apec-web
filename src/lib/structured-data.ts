@@ -106,6 +106,7 @@ export const profileGraph = (member: Member) => ({
       name: member.seo.title,
       description: member.seo.description,
       inLanguage: "en",
+      dateModified: new Date().toISOString(),
       isPartOf: { "@id": `${site.url}/#website` },
       mainEntity: { "@id": personId(member) },
     },

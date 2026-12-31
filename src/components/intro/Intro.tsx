@@ -81,7 +81,8 @@ export function Intro() {
           alt=""
           width={1600}
           height={1600}
-          priority
+          fetchPriority="high"
+          preload
           sizes="(min-width: 760px) 44vw, 62vw"
           className="intro-poster absolute"
         />
