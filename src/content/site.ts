@@ -23,7 +23,7 @@ export const site = siteSchema.parse({
     "Five specialists from Pakistan building AI agents, GoHighLevel automations, websites, mobile apps, SEO and brand design for clients worldwide. Meet the team.",
   location: "Pakistan · Remote · Worldwide",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://apecdigital.tech",
-  themeColor: "#0B1233",
+  themeColor: "#0B0A09",
   nav: [
     { label: "Team", href: "/#team" },
     { label: "Services", href: "/#services" },

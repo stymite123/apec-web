@@ -2,6 +2,21 @@
 
 Format: date · decision · why · alternatives rejected
 
+## 2027-01-01 · Cinema: a new general look (Mustafa)
+
+Mustafa: the site is faster, "but still general look is same", with a free hand to change it. The
+five films already were the strongest thing on the site, so the site is now built like one:
+the first screen is the wall of the five (`FilmWall`), titles are film-poster lettering (Archivo
+at its narrowest, 14 KB, `src/app/fonts/archivo-poster.woff2`, replacing Newsreader), the ground is
+warm black and bone with no navy, and each person has one strong colour (`src/lib/accent.ts`) that
+fills their service chapter, their page and their share image. The footer is the end credits.
+
+Removed: the scroll-driven 3D logo opening, the separate team section, `three` and the
+`@react-three` packages (nothing else used them), and the unused cut-out, pixel, dither and
+backdrop images with their scripts. All of it is in git at 3e028d5, which is also the rollback.
+
+Rejected: recolouring the old layout (the sameness was the layout), a light site (the films are dark).
+
 ## 2027-01-01 · Tall screens, and the second round (Mustafa)
 
 Mustafa's monitor stands upright (1080 × 1793): the wide layout pushed three of the five out of

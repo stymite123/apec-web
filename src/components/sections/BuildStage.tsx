@@ -28,9 +28,9 @@ const has = (x: number, y: number, z: number) =>
 const APEX = CELLS[CELLS.length - 1]!;
 
 const PALETTE = {
-  top: "#eceef1",
-  left: "#c4c8cf",
-  front: "#959ba4",
+  top: "#f4efe6",
+  left: "#cfc7b8",
+  front: "#a1988a",
   apexTop: "#f6cda3",
   apexLeft: "#f3a86b",
   apexFront: "#c9744a",
@@ -235,7 +235,7 @@ export function BuildStage({
           <div className="relative z-10 px-5 lg:pl-14 wide:col-span-5 wide:col-start-1 wide:row-start-1 wide:self-start wide:pt-[min(1.5rem,2svh)] wide:pl-10">
             <h2
               id={`${id}-title`}
-              className="type-display text-[clamp(2.5rem,min(6vw,9svh),6.5rem)] leading-[0.84]"
+              className="type-display text-[clamp(4rem,min(9vw,15svh),10rem)] leading-[0.84] uppercase"
             >
               {title}
             </h2>
@@ -250,7 +250,7 @@ export function BuildStage({
                     {i + 1}
                   </span>
                   <div>
-                    <p className="type-display text-[clamp(1.4rem,min(2.7vw,4.8svh),3rem)] leading-none">
+                    <p className="type-display text-[clamp(2rem,min(3.4vw,5.6svh),3.8rem)] leading-none">
                       {step.title}
                     </p>
                     {step.summary && (

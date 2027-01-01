@@ -28,7 +28,7 @@ export function Questions({
     >
       <JsonLd data={faqPage(items)} />
       <div className="container-site grid gap-10 lg:grid-cols-12">
-        <h2 id={`${id}-title`} className="type-serif text-title text-star lg:col-span-4">
+        <h2 id={`${id}-title`} className="type-serif text-title text-star uppercase lg:col-span-4">
           {title}
         </h2>
         <div className="border-b border-white/12 lg:col-span-8">

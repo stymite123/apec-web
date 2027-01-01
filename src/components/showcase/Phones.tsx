@@ -112,7 +112,7 @@ function MusicApp() {
             />
           ))}
         </div>
-        <div className="mt-1 flex justify-between text-[9.5px] text-white/50 tabular-nums">
+        <div className="mt-1 flex justify-between text-[11px] text-white/50 tabular-nums">
           <span>1:12</span>
           <span>3:48</span>
         </div>

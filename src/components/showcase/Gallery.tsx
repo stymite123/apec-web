@@ -70,7 +70,7 @@ export function Gallery() {
             <Art src="/art/dusk-mountain.webp" className="object-cover object-[64%_100%]" />
             <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#1b1230]/80 to-transparent px-4 pt-12 pb-4">
               <p className="type-display text-[46px] leading-[0.85] text-[#f6cda3]">{b.poster}</p>
-              <p className="mt-1 text-[9px] tracking-[0.02em] text-[#f6cda3]/80">{site.name}</p>
+              <p className="mt-1 text-[11px] tracking-[0.02em] text-[#f6cda3]/80">{site.name}</p>
             </div>
           </div>
         </div>
@@ -84,7 +84,7 @@ export function Gallery() {
             <div className="absolute inset-[8%] mix-blend-lighten">
               <Art src="/brand/apex-mark-layer.png" className="object-contain" />
             </div>
-            <p className="absolute bottom-3 left-3 rounded-full bg-black/50 px-2 py-0.5 text-[9px] text-white/80">
+            <p className="absolute bottom-3 left-3 rounded-full bg-black/50 px-2 py-0.5 text-[11px] text-white/80">
               {b.render}
             </p>
           </div>
@@ -94,7 +94,7 @@ export function Gallery() {
       {/* Logo system */}
       <Piece x={500} y={92} z={40} tilt={3}>
         <div className="w-[230px] rounded-[14px] bg-white p-3 shadow-[0_34px_60px_-22px_rgb(14_18_32/0.55)]">
-          <p className="px-1 pb-2 text-[10px] font-semibold text-ink">{b.logo}</p>
+          <p className="px-1 pb-2 text-[11px] font-semibold text-ink">{b.logo}</p>
           <div className="grid grid-cols-2 gap-2">
             <div className="flex aspect-square items-center justify-center rounded-[8px] bg-[#05060a]">
               <TemporaryApexMark className="w-[62%]" />
@@ -116,8 +116,8 @@ export function Gallery() {
       <Piece x={214} y={318} z={90} tilt={4}>
         <div className="h-[118px] w-[206px] rounded-[8px] bg-[#f4f4f2] p-4 shadow-[0_24px_40px_-16px_rgb(14_18_32/0.5)]">
           <p className="text-[12px] font-bold text-ink">{site.name}</p>
-          <p className="mt-1 text-[9px] text-ink-600">{site.contact.email}</p>
-          <p className="text-[9px] text-ink-600">{site.contact.phone}</p>
+          <p className="mt-1 text-[11px] text-ink-600">{site.contact.email}</p>
+          <p className="text-[11px] text-ink-600">{site.contact.phone}</p>
         </div>
       </Piece>
       <Piece x={252} y={352} z={150} tilt={-7}>

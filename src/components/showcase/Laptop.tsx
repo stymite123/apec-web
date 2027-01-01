@@ -64,7 +64,7 @@ function Exchange() {
           {e.name}
         </span>
         {e.nav.map((link) => (
-          <span key={link} className="text-[9px] text-white/55">
+          <span key={link} className="text-[11px] text-white/55">
             {link}
           </span>
         ))}
@@ -82,7 +82,7 @@ function Exchange() {
               {e.headline[1]}
             </span>
           </p>
-          <p className="mt-2 text-[9px] leading-snug text-white/55">{e.sub}</p>
+          <p className="mt-2 text-[11px] leading-snug text-white/55">{e.sub}</p>
           <div className="mt-3 flex gap-2 text-[8.5px] font-semibold">
             <span className="rounded-full bg-[#f7c948] px-3 py-1.5 text-black">{e.actions[0]}</span>
             <span className="rounded-full border border-white/20 px-3 py-1.5">{e.actions[1]}</span>
@@ -107,7 +107,7 @@ function Exchange() {
         <div className="rounded-[10px] border border-white/6 bg-[#10141e] p-2.5">
           <div className="flex items-center gap-1.5">
             <BrandIcon icon={siBitcoin} className="size-3.5" />
-            <span className="text-[9.5px] text-white/70">BTC/USDT</span>
+            <span className="text-[11px] text-white/70">BTC/USDT</span>
             <span className="ml-auto rounded bg-[#22c55e]/15 px-1 text-[8.5px] text-[#22c55e]">
               +{e.pairs[0].change}%
             </span>

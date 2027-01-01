@@ -67,7 +67,7 @@ function Node({
         </span>
         <div className="min-w-0">
           <p className="truncate text-[12px] font-semibold text-white">{title}</p>
-          <p className="truncate text-[10.5px] text-[#9aa3b5]">{sub}</p>
+          <p className="truncate text-[11px] text-[#9aa3b5]">{sub}</p>
         </div>
       </div>
       {children}
@@ -158,7 +158,7 @@ export function FlowCanvas() {
             sub={f.nodes.agent.sub}
             step={1}
           >
-            <div className="mt-2 flex justify-between border-t border-[#2b303c] pt-1.5 text-[9.5px] text-[#9aa3b5]">
+            <div className="mt-2 flex justify-between border-t border-[#2b303c] pt-1.5 text-[11px] text-[#9aa3b5]">
               {f.tools.map((tool) => (
                 <span key={tool} className="flex items-center gap-1">
                   <span className="size-1.5 rotate-45 bg-[#7c70f0]" />

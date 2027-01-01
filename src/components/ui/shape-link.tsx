@@ -5,14 +5,14 @@ import { cn } from "@/lib/utils";
 
 /**
  * Call-to-action pills, shared by every section (combined system, DECISIONS 2026-10-15):
- * "solid" is the blue action, "outline" the quiet second choice. Small feedback only
+ * "solid" is bone on black (a section can set --solid and --on-solid), "outline" the quiet second choice. Small feedback only
  * (colour and a slight lift, ≈200 ms); nothing moves away from the pointer.
  * `fill` / `ink` let a section adapt the outline to its surface.
  */
 const shapes = {
   solid: {
-    shape: "bg-action-600 group-hover:bg-action-700",
-    text: "text-white",
+    shape: "bg-(color:--solid,var(--color-star)) group-hover:opacity-85",
+    text: "text-(color:--on-solid,var(--color-ink))",
   },
   outline: {
     shape: "border-[1.5px] border-(color:--fill) group-hover:bg-(color:--fill)/10",
@@ -24,7 +24,7 @@ export function ShapeLink({
   href,
   children,
   variant = "solid",
-  fill = "var(--color-star)",
+  fill = "currentColor",
   ink,
   className,
   external,
@@ -44,7 +44,7 @@ export function ShapeLink({
       <span
         aria-hidden
         className={cn(
-          "absolute inset-0 rounded-full transition-[background-color,translate] duration-200 group-hover:-translate-y-px",
+          "absolute inset-0 rounded-[4px] transition-[background-color,opacity,translate] duration-200 group-hover:-translate-y-px",
           shapes[kind].shape,
         )}
       />

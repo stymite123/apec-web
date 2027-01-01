@@ -10,59 +10,49 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ---------------------------------------------------------------------------
-   Tokens. Field + Climb combined (DECISIONS 2026-10-15): one journey through the day,
-   night → dawn → dark studio (team) → daylight studio → graphite workshop → night summit.
-   Blue is the one interactive accent; rose is secondary; peach lives in the scenery.
+   Tokens. Cinema (DECISIONS 2027-01-01): warm black, bone white, and one strong colour per
+   person (lib/accent.ts) that fills their chapter. Buttons are bone on black, or the reverse.
    --------------------------------------------------------------------------- */
 @theme {
-  /* Interactive blue (buttons, active states, focus). White on action-600 = 4.6:1. */
-  --color-action-600: #2a6ef0;
-  --color-action-700: #1f5fd6;
-  --color-action-300: #8db8ff;
+  /* Buttons, active states, focus. */
+  --color-action-600: #f4efe6;
+  --color-action-700: #ffffff;
+  --color-action-300: #ffc9a8;
 
   /* Secondary rose and blackish red (Field): contact, footer, small details only. */
   --color-rose-300: #f08aa2;
   --color-rose-400: #e5577a;
-  --color-oxblood-950: #0d0406;
-  --color-oxblood-900: #160609;
+  --color-oxblood-950: #0b0a09;
+  --color-oxblood-900: #141210;
 
   /* Dark studio (team) and greys (Field). */
-  --color-studio-950: #0a0b0d;
-  --color-studio-900: #121317;
-  --color-grey-300: #c4c6cc;
-  --color-grey-400: #9a9ca3;
-  --color-grey-500: #74767d;
-  --color-grey-700: #34363b;
-  --color-grey-800: #1f2024;
+  --color-studio-950: #0b0a09;
+  --color-studio-900: #181512;
+  --color-grey-300: #cdc6ba;
+  --color-grey-400: #a39b8e;
+  --color-grey-500: #7c756a;
+  --color-grey-700: #3a3631;
+  --color-grey-800: #22201c;
 
   /* Night: hero, contact, footer */
-  --color-night-950: #060a20;
-  --color-night-900: #0b1233;
-  --color-night-800: #131b4e;
-  --color-night-700: #1e2b6e;
-  --color-night-500: #3446a0;
-  --color-night-300: #9aa6d4;
-  --color-star: #eef1f8;
-
-  /* Dawn: manifesto sky */
-  --color-dawn-950: #17255a;
-  --color-dawn-900: #1e2f66;
-  --color-dawn-700: #33509a;
-  --color-dawn-500: #6e92cf;
-  --color-dawn-300: #a9c4e8;
-  --color-dawn-100: #f6d9bc;
-  --color-cloud: #f1f4fb;
+  --color-night-950: #0b0a09;
+  --color-night-900: #141210;
+  --color-night-800: #211e1a;
+  --color-night-700: #38332c;
+  --color-night-500: #6b6356;
+  --color-night-300: #b3aa9b;
+  --color-star: #f4efe6;
 
   /* Daylight paper: services */
-  --color-paper: #e4e7ec;
-  --color-paper-50: #f7f8fa;
-  --color-ink: #0e1220;
-  --color-ink-600: #4a5063;
+  --color-paper: #e9e3d8;
+  --color-paper-50: #f7f3eb;
+  --color-ink: #12100d;
+  --color-ink-600: #575045;
 
   /* Graphite: process (the build) */
-  --color-graphite-950: #15171b;
-  --color-graphite-900: #1c1f24;
-  --color-graphite-100: #f2f3f5;
+  --color-graphite-950: #141210;
+  --color-graphite-900: #1d1a17;
+  --color-graphite-100: #f4efe6;
 
   /* The summit flag: the one warm accent that travels with you. */
   --color-apricot: #f3a86b;
@@ -87,9 +77,9 @@
   /* Type scale: condensed display sizes are set in vw so headlines fill their column. */
   --text-mega: clamp(3.6rem, 12.2vw, 12.5rem);
   --text-mega--line-height: 0.82;
-  --text-display: clamp(3rem, 8.6vw, 8.75rem);
+  --text-display: clamp(4.4rem, 13vw, 14rem);
   --text-display--line-height: 0.84;
-  --text-title: clamp(2.1rem, 4.4vw, 4.25rem);
+  --text-title: clamp(3.2rem, 6.6vw, 6.5rem);
   --text-title--line-height: 0.9;
   --text-lead: clamp(1.0625rem, 1.35vw, 1.3125rem);
   --text-lead--line-height: 1.45;
@@ -139,7 +129,7 @@
 }
 
 @theme inline {
-  --font-serif: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-poster: var(--font-archivo-poster), "Arial Narrow", Impact, sans-serif;
   --font-display: var(--font-archivo), system-ui, sans-serif;
   --font-sans: var(--font-archivo), system-ui, sans-serif;
   --font-heading: var(--font-archivo), system-ui, sans-serif;
@@ -198,7 +188,7 @@
   --ring: var(--color-action-300);
   --radius: 0.75rem;
 
-  --nav-height: 4.5rem;
+  --nav-height: 3.75rem;
 }
 
 /* ---------------------------------------------------------------------------
@@ -211,13 +201,12 @@
   padding-inline: clamp(1rem, 4vw, 3rem);
 }
 
-/* Section titles (combined system): Newsreader display, same as type-serif. Kept as a
+/* Film-poster lettering: Archivo at its narrowest, bold. type-serif is the same. Kept as a
    separate name for the sections Preview 2 still has to rework. */
 @utility type-display {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-variation-settings: "opsz" 72;
-  letter-spacing: -0.03em;
+  font-family: var(--font-poster);
+  font-weight: 700;
+  letter-spacing: -0.012em;
 }
 
 /* Below-the-fold sections skip layout and text shaping until you scroll near them
@@ -229,12 +218,11 @@
   contain-intrinsic-size: auto var(--defer-h, 1000px);
 }
 
-/* Expressive display type (Field): Newsreader at its display optical size. */
+/* The older name for type-display; every heading uses the poster face. */
 @utility type-serif {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-variation-settings: "opsz" 72;
-  letter-spacing: -0.03em;
+  font-family: var(--font-poster);
+  font-weight: 700;
+  letter-spacing: -0.012em;
 }
 
 /* Gradient text, top → bottom, colours from --g-from / --g-to. The padding grows the
@@ -354,113 +342,180 @@
 }
 
 /* ---------------------------------------------------------------------------
-   The opening (components/intro): pinned for three screens of scrolling. IntroMotion
-   sets transform and opacity; the resting styles here are what shows before it runs.
+   The opening (components/sections/FilmWall): side by side on wide screens, stacked on tall
+   ones. The person whose turn it is takes the most room; the rest wait in the dark.
    --------------------------------------------------------------------------- */
-.intro {
-  height: 400svh;
+.film-wall {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  height: 100%;
+  min-height: 38rem;
 }
-.intro-dawn {
-  top: calc((100% - 100svh) * 0.5);
+.film-slat {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
+  background: var(--color-studio-900);
+  transition: flex-grow 0.9s var(--ease-out-expo);
 }
-.intro-satin {
-  background:
-    radial-gradient(ellipse at 78% 55%, rgb(22 43 80 / 0.7), transparent 58%),
-    linear-gradient(130deg, #070b21, #0b1530 65%, #0c0e25);
+.film-slat[data-active="true"] {
+  flex-grow: 2.7;
 }
-.intro-satin canvas,
-[data-intro-scene] canvas {
+.film-slat .film-box {
+  filter: brightness(0.42) saturate(0.55);
+  transition: filter 0.9s ease;
+}
+.film-slat[data-active="true"] .film-box {
+  filter: none;
+}
+.film-slat a:focus-visible {
+  outline: 3px solid var(--color-star);
+  outline-offset: -6px;
+}
+.film-label {
   position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.6s ease;
+  inset: auto 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 1rem;
+  padding: 3rem clamp(1rem, 4vw, 3rem) 0.9rem;
+  background: linear-gradient(0deg, rgb(11 10 9 / 0.8), transparent);
+  color: var(--color-star);
 }
-[data-ready] .intro-satin canvas,
-[data-ready] [data-intro-scene] canvas {
-  opacity: 1;
+.film-name {
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  line-height: 0.9;
 }
-.intro-poster {
-  /* Matches the 3D logo's place in intro/scene.ts at each shape of screen. */
-  right: 4%;
-  bottom: 3%;
-  width: min(62vw, 34svh);
-  height: auto;
-  transition: opacity 0.5s ease;
-  mask-image: radial-gradient(closest-side, #000 80%, transparent);
+.film-slat[data-active="true"] .film-name {
+  color: var(--who);
 }
-@media (min-width: 760px) {
-  .intro-poster {
-    top: 50%;
-    right: 3%;
-    bottom: auto;
-    width: min(44vw, 72svh);
-    transform: translateY(-50%);
+.film-role {
+  font-size: 15px;
+}
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .film-wall {
+    flex-direction: row;
+    min-height: 0;
   }
-}
-@media (min-width: 760px) and (max-aspect-ratio: 5/6) {
-  .intro-poster {
-    top: 70%;
-    right: 50%;
-    width: min(75vw, 48svh);
-    transform: translate(56%, -50%);
+  .film-label {
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 4rem 1.1rem 1.1rem;
   }
-}
-[data-ready] .intro-poster {
-  opacity: 0;
-}
-.intro-manifesto {
-  visibility: hidden;
-  opacity: 0;
-  background:
-    radial-gradient(ellipse at 8% 100%, rgb(228 209 216 / 0.7), transparent 50%),
-    linear-gradient(145deg, #bcd3ee, #95b2da 50%, #b9c6d9);
-}
-.intro-arc {
-  position: absolute;
-  top: 35vh;
-  left: -22vw;
-  width: 140vw;
-  height: 80vw;
-  border: 1px solid rgb(255 255 255 / 0.3);
-  border-radius: 50%;
-  rotate: -24deg;
-}
-.intro-arc-2 {
-  top: 50vh;
-  left: -12vw;
-}
-.intro[data-still] {
-  height: auto;
-}
-.intro[data-still] :is(.intro-manifesto, .intro-dawn) {
-  display: none;
-}
-.intro-line {
-  position: absolute;
-  inset-inline: 5%;
-  top: 50%;
-  visibility: hidden;
-  translate: 0 -62%;
-  text-align: center;
-  font-size: clamp(3.2rem, 8.8vw, 9rem);
-  line-height: 0.98;
+  /* Two lines kept for every role, so the names share one line across the wall. */
+  .film-role {
+    min-height: 3em;
+  }
+  .film-name {
+    /* First and last name on their own lines, whatever the slat's width. */
+    width: min-content;
+    font-size: clamp(1.9rem, 3.75vw, 4.2rem);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .intro {
-    height: auto;
+  .film-slat,
+  .film-slat .film-box {
+    transition: none;
   }
-  .intro-manifesto,
-  .intro-dawn {
-    display: none;
+}
+
+/* What we do: a full screen in the colour of the person who leads it. */
+.chapter {
+  /* Size of the model (SceneStage): what the width allows, capped by what the height allows. */
+  --z: min(var(--fit-w), var(--fit-h));
+  --fit-w: 0.44;
+  --fit-h: 2;
+  background: var(--field);
+  color: var(--field-ink);
+}
+/* Tabbing back to a covered chapter brings it to the front. */
+.chapter:focus-within {
+  z-index: 1;
+}
+@media (min-width: 440px) {
+  .chapter {
+    --fit-w: 0.5;
+  }
+}
+@media (min-width: 640px) {
+  .chapter {
+    --fit-w: 0.74;
+  }
+}
+@media (min-width: 768px) {
+  .chapter {
+    --fit-w: 0.9;
+  }
+}
+@media (min-width: 1024px) {
+  .chapter {
+    --fit-w: 1.25;
+  }
+}
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) {
+  .chapter {
+    --fit-w: 0.5;
+    --fit-h: 0.96;
+  }
+}
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  .chapter {
+    --fit-w: 0.68;
+  }
+}
+@media (min-width: 1280px) and (min-aspect-ratio: 1/1) {
+  .chapter {
+    --fit-w: 0.86;
+  }
+}
+@media (min-width: 1536px) and (min-aspect-ratio: 1/1) {
+  .chapter {
+    --fit-w: 0.96;
+  }
+}
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) and (max-height: 1000px) {
+  .chapter {
+    --fit-h: 0.76;
+  }
+}
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) and (max-height: 920px) {
+  .chapter {
+    --fit-h: 0.68;
+  }
+}
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) and (max-height: 860px) {
+  .chapter {
+    --fit-h: 0.56;
+  }
+}
+@media (min-width: 768px) and (min-aspect-ratio: 1/1) and (max-height: 780px) {
+  .chapter {
+    --fit-h: 0.47;
+  }
+}
+@media (min-width: 768px) and (min-height: 720px) {
+  .chapter {
+    position: sticky;
+    top: var(--nav-height);
+    height: calc(100svh - var(--nav-height));
+    min-height: 640px;
+    overflow: clip;
   }
 }
 
 /* The moving portrait on member pages. The film is 16:9 and covers its box; --face is where
    the person stands in it (0 to 1) and --at where they should stand in the box, so they are
    centred at every shape of screen without the film's edge ever showing. */
-.film-portrait {
+.film-portrait,
+.film-box {
   --at: 50cqw;
   container-type: size;
+}
+.film-portrait {
   mask-image: linear-gradient(0deg, transparent, #000 45%);
 }
 .film-crop {
@@ -468,7 +523,7 @@
   object-position: clamp(100cqw - var(--film), var(--at) - var(--face) * var(--film), 0px) 30%;
 }
 @media (min-width: 768px) and (min-aspect-ratio: 1/1) {
-  .film-crop {
+  .film-portrait .film-crop {
     object-position: var(--focus-wide) 30%;
   }
   .film-portrait {
@@ -532,179 +587,6 @@
   }
   to {
     transform: translateX(-45%);
-  }
-}
-
-/* ---------------------------------------------------------------------------
-   Team (components/sections/TeamSection.tsx): five equal colour cards.
-   Phones: a swipe row. Reveal: when the row comes into view (TeamReveal), each
-   portrait goes coarse pixels → fine pixels → photo in one quick crossfade.
-   Opacity only, so it stays on the compositor.
-   --------------------------------------------------------------------------- */
-.team-row {
-  display: flex;
-  gap: 0.75rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: clamp(1rem, 4vw, 3rem);
-  padding-inline: clamp(1rem, 4vw, 3rem);
-  padding-block: 0.75rem;
-  scrollbar-width: none;
-}
-.team-row::-webkit-scrollbar {
-  display: none;
-}
-.team-card {
-  /* Phones: one card and a clear slice of the next. */
-  flex: 0 0 min(70vw, 300px);
-  scroll-snap-align: start;
-}
-@media (min-width: 768px) {
-  .team-row {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: clamp(0.75rem, 1.4vw, 1.5rem);
-    overflow: visible;
-    max-width: 1440px;
-    margin-inline: auto;
-  }
-}
-/* A tall screen has the height for bigger cards: three, then two. */
-@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
-  .team-row {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    row-gap: 3rem;
-  }
-  .team-card {
-    grid-column: span 2;
-  }
-  .team-card:nth-child(4) {
-    grid-column: 2 / span 2;
-  }
-}
-
-/* Heading line (orbit, signature A part 3): draws once with the formation. */
-[data-team-reveal] .team-head .orbit-path {
-  transition: stroke-dashoffset 1s var(--ease-out-expo) 0.35s;
-}
-[data-team-reveal="pending"] .team-head .orbit-path {
-  stroke-dashoffset: 1;
-}
-
-/* Formation entrance (signature B): centre first, then the inner pair, then the outer
-   pair (--order 0/1/2). Small rise, tight timing; names settle just after. Once. */
-[data-team-reveal="pending"] .team-card {
-  opacity: 0;
-  transform: translateY(28px);
-}
-[data-team-reveal="done"] .team-card {
-  animation: team-rise 0.65s var(--ease-out-expo) both;
-  animation-delay: calc(var(--order, 0) * 110ms);
-}
-[data-team-reveal="done"] .team-caption {
-  animation: team-caption 0.5s var(--ease-out-expo) both;
-  animation-delay: calc(var(--order, 0) * 110ms + 180ms);
-}
-@keyframes team-rise {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-}
-@keyframes team-caption {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
-/* Hover / keyboard focus: the portrait comes forward, a slim blue edge, the name
-   gains emphasis. The other four stay fully visible. */
-.team-lift {
-  transition: transform 0.35s var(--ease-out-expo);
-}
-.team-edge {
-  box-shadow: inset 0 0 0 1.5px var(--color-action-300);
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-.team-name-line {
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.35s var(--ease-out-expo);
-}
-.team-link:hover .team-lift,
-.team-link:focus-visible .team-lift {
-  transform: translateY(-8px) scale(1.015);
-}
-.team-link:hover .team-edge,
-.team-link:focus-visible .team-edge {
-  opacity: 1;
-}
-.team-link:hover .team-name-line,
-.team-link:focus-visible .team-name-line {
-  transform: scaleX(1);
-}
-.team-link:hover .team-name,
-.team-link:focus-visible .team-name {
-  color: #ffffff;
-}
-.team-link:focus-visible {
-  outline: none;
-}
-
-.team-pixel {
-  image-rendering: pixelated;
-  opacity: 0;
-}
-[data-team-reveal="pending"] .team-photo {
-  opacity: 0;
-}
-[data-team-reveal="pending"] .team-pixel[data-level="0"] {
-  opacity: 1;
-}
-[data-team-reveal="done"] .team-pixel[data-level="0"] {
-  animation: team-l1 0.75s ease both;
-  animation-delay: calc(var(--order, 0) * 110ms);
-}
-[data-team-reveal="done"] .team-pixel[data-level="1"] {
-  animation: team-l2 0.75s ease both;
-  animation-delay: calc(var(--order, 0) * 110ms);
-}
-[data-team-reveal="done"] .team-photo {
-  animation: team-photo 0.75s ease both;
-  animation-delay: calc(var(--order, 0) * 110ms);
-}
-@keyframes team-l1 {
-  0%,
-  25% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes team-l2 {
-  0%,
-  20% {
-    opacity: 0;
-  }
-  45% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes team-photo {
-  0%,
-  35% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
   }
 }
 
@@ -834,54 +716,13 @@
    Chameleon nav (components/layout/NavIsland.tsx). The island takes the shape,
    colours and edge of whichever section is under it; only the variables change.
    --------------------------------------------------------------------------- */
-/* One stable pill. Only its surface and text colours follow the section underneath
-   (no reshaping or skewing). Contact is always the same blue action. */
+/* One black bar across the top, like the edge of a wide-screen film. */
 #site-header {
-  --nav-bg: rgb(11 18 51 / 0.94);
   --nav-fg: var(--color-star);
-  --nav-muted: var(--color-night-300);
-  --nav-edge: rgb(154 166 212 / 0.28);
-  --nav-edge-w: 1px;
-  --nav-radius: 999px;
-  --nav-shadow: 0 10px 30px -14px rgb(0 0 0 / 0.6);
-  --nav-active: rgb(238 241 248 / 0.14);
+  --nav-active: rgb(244 239 230 / 0.14);
   --nav-active-fg: var(--color-star);
-  --nav-cta: var(--color-action-600);
-  --nav-cta-fg: #ffffff;
-}
-#site-header[data-theme="dawn"] {
-  --nav-bg: rgb(247 249 253 / 0.96);
-  --nav-fg: var(--color-dawn-950);
-  --nav-muted: var(--color-dawn-700);
-  --nav-edge: rgb(23 37 90 / 0.12);
-  --nav-shadow: 0 10px 30px -14px rgb(23 37 90 / 0.45);
-  --nav-active: rgb(23 37 90 / 0.1);
-  --nav-active-fg: var(--color-dawn-950);
-}
-#site-header[data-theme="mono"] {
-  --nav-bg: rgb(18 19 23 / 0.95);
-  --nav-fg: #ffffff;
-  --nav-muted: rgb(255 255 255 / 0.6);
-  --nav-edge: rgb(255 255 255 / 0.16);
-  --nav-active: rgb(255 255 255 / 0.12);
-  --nav-active-fg: #ffffff;
-}
-#site-header[data-theme="graphite"] {
-  --nav-bg: rgb(21 23 27 / 0.95);
-  --nav-fg: var(--color-graphite-100);
-  --nav-muted: rgb(242 243 245 / 0.6);
-  --nav-edge: rgb(242 243 245 / 0.14);
-  --nav-active: rgb(242 243 245 / 0.12);
-  --nav-active-fg: var(--color-graphite-100);
-}
-#site-header[data-theme="paper"] {
-  --nav-bg: rgb(255 255 255 / 0.97);
-  --nav-fg: var(--color-ink);
-  --nav-muted: var(--color-ink-600);
-  --nav-edge: rgb(14 18 32 / 0.1);
-  --nav-shadow: 0 10px 30px -12px rgb(14 18 32 / 0.25);
-  --nav-active: rgb(14 18 32 / 0.08);
-  --nav-active-fg: var(--color-ink);
+  --nav-cta: var(--color-star);
+  --nav-cta-fg: var(--color-ink);
 }
 
 .nav-shape,
@@ -895,10 +736,7 @@
     border-color 0.35s ease;
 }
 .nav-shape {
-  background: var(--nav-bg);
-  border: var(--nav-edge-w) solid var(--nav-edge);
-  border-radius: var(--nav-radius);
-  box-shadow: var(--nav-shadow);
+  background: var(--color-night-950);
 }
 .nav-indicator {
   inset: auto;
@@ -906,11 +744,11 @@
   left: 0;
   height: 100%;
   background: var(--nav-active);
-  border-radius: calc(max(var(--nav-radius) - 4px, 0px));
+  border-radius: 4px;
 }
 .nav-cta-shape {
   background: var(--nav-cta);
-  border-radius: calc(max(var(--nav-radius) - 4px, 0px));
+  border-radius: 4px;
 }
 .nav-text {
   color: var(--nav-fg);
@@ -957,20 +795,8 @@
     .animate-aura-in,
     .field-rise,
     .hero-line > span,
-    .nav-in,
-    [data-team-reveal="done"] .team-card,
-    [data-team-reveal="done"] .team-caption {
+    .nav-in {
       animation-name: apex-fade !important;
-    }
-    [data-team-reveal="pending"] .team-card {
-      transform: none;
-    }
-    .team-lift {
-      transition: none;
-    }
-    .team-link:hover .team-lift,
-    .team-link:focus-visible .team-lift {
-      transform: none;
     }
     .nav-shape,
     .nav-indicator,

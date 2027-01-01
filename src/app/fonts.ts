@@ -2,21 +2,17 @@ import { Archivo, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 
 /**
- * Combined system (DECISIONS 2026-10-15, Field + Climb):
- * - Newsreader (Field) for expressive display moments: hero headline, section titles,
- *   manifesto lines, member names, the contact invitation. Optical size 72.
- * - Archivo (Climb) for everything read or operated: nav, buttons, body, captions.
+ * Cinema (DECISIONS 2027-01-01):
+ * - The poster cut of Archivo for titles, names and headings.
+ * - Archivo for everything read or operated: nav, buttons, body, captions.
  * - JetBrains Mono only inside demonstrations that show real code or logs.
  */
-export const newsreader = localFont({
-  variable: "--font-newsreader",
-  // Google's latin files pinned to the one cut the site uses (optical size 72, weight 400):
-  // the same outlines at a fraction of the size, and they hold up the first paint on phones.
-  src: [
-    { path: "./fonts/newsreader-72-regular.woff2", weight: "400", style: "normal" },
-    { path: "./fonts/newsreader-72-italic.woff2", weight: "400", style: "italic" },
-  ],
-  adjustFontFallback: "Times New Roman",
+export const poster = localFont({
+  variable: "--font-archivo-poster",
+  // Archivo pinned to its narrowest width and weight 700, latin only: 14 KB, and the only cut used.
+  src: "./fonts/archivo-poster.woff2",
+  weight: "700",
+  adjustFontFallback: false,
   display: "swap",
 });
 

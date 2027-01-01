@@ -46,7 +46,7 @@ function OtherResult({ domain }: { domain: string }) {
     <div className="flex h-[58px] flex-col justify-center gap-1.5">
       <div className="flex items-center gap-2">
         <span className="size-5 rounded-full bg-[#f1f3f4]" />
-        <span className="text-[10.5px] text-[#4d5156]">{domain}</span>
+        <span className="text-[11px] text-[#4d5156]">{domain}</span>
       </div>
       <span className="h-2.5 w-3/5 rounded-full bg-[#c6d2f5]" />
       <span className="h-2 w-4/5 rounded-full bg-[#ececec]" />
@@ -74,9 +74,9 @@ export function SearchStack() {
           <SearchIcon aria-hidden className="size-3.5 text-[#174ae4]" />
         </div>
         <div className="mt-4">
-          <p className="text-[10.5px] text-[#006d21]">https://{s.domain}</p>
+          <p className="text-[11px] text-[#006d21]">https://{s.domain}</p>
           <p className="mt-0.5 text-[14px] leading-snug text-[#1a0dab]">{s.title}</p>
-          <p className="mt-1 text-[10.5px] leading-snug text-[#4d5156]">{s.snippet}</p>
+          <p className="mt-1 text-[11px] leading-snug text-[#4d5156]">{s.snippet}</p>
         </div>
         <OtherResult domain={s.others[1]} />
         <OtherResult domain={s.others[2]} />
@@ -114,7 +114,7 @@ export function SearchStack() {
               <Favicon />
               <div className="leading-tight">
                 <p className="text-[11.5px]">{s.brand}</p>
-                <p className="text-[10.5px] text-[#4d5156]">https://{s.domain}</p>
+                <p className="text-[11px] text-[#4d5156]">https://{s.domain}</p>
               </div>
             </div>
             <p className="mt-1.5 text-[15.5px] leading-snug text-[#1a0dab]">{s.title}</p>
@@ -135,14 +135,14 @@ export function SearchStack() {
       {/* AI answer: the near plane, leaning in */}
       <div className="loop absolute top-[232px] left-[396px] w-[340px] [transform:translateZ(120px)_rotateY(-12deg)_rotateX(-3deg)] [animation:plane-c_9s_ease-in-out_infinite] rounded-[18px] bg-[#18191c] p-4 text-white shadow-[0_44px_80px_-24px_rgb(14_18_32/0.6),0_0_0_1px_rgb(255_255_255/0.08)] [transform-style:preserve-3d]">
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="flex items-center gap-1.5 rounded-full bg-white/10 px-2 py-1 text-[10px]">
+          <span className="flex items-center gap-1.5 rounded-full bg-white/10 px-2 py-1 text-[11px]">
             <SparklesIcon aria-hidden className="size-3" />
             ChatGPT
           </span>
           {[siGooglegemini, siPerplexity, siClaude].map((icon) => (
             <span
               key={icon.slug}
-              className="flex items-center gap-1.5 rounded-full bg-white/10 px-2 py-1 text-[10px]"
+              className="flex items-center gap-1.5 rounded-full bg-white/10 px-2 py-1 text-[11px]"
             >
               <BrandIcon icon={icon} className="size-3" />
               {icon.title}
@@ -165,7 +165,7 @@ export function SearchStack() {
                 className="loop absolute -inset-0.5 origin-right scale-x-0 [animation:unmask_7s_linear_infinite_both] bg-[#18191c]"
               />
             </p>
-            <span className="loop mt-2 inline-flex [animation:pop-in_7s_var(--ease-out-back)_infinite_both] items-center gap-1.5 rounded-full bg-white/12 py-1 pr-2.5 pl-1 text-[10px]">
+            <span className="loop mt-2 inline-flex [animation:pop-in_7s_var(--ease-out-back)_infinite_both] items-center gap-1.5 rounded-full bg-white/12 py-1 pr-2.5 pl-1 text-[11px]">
               <span className="flex size-4 items-center justify-center rounded-full bg-white">
                 <span className="size-2 rotate-45 rounded-[1px] bg-apricot" />
               </span>
@@ -173,7 +173,7 @@ export function SearchStack() {
             </span>
           </div>
         </div>
-        <p className="mt-3 border-t border-white/10 pt-2 text-[10px] text-white/50">{s.aiLabel}</p>
+        <p className="mt-3 border-t border-white/10 pt-2 text-[11px] text-white/50">{s.aiLabel}</p>
       </div>
     </Stage3D>
   );

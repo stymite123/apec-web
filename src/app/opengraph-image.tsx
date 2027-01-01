@@ -25,11 +25,11 @@ export default function OpengraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 80,
-        background: `radial-gradient(circle at 85% 15%, ${ogColors.night700}, ${ogColors.night950} 60%)`,
-        color: ogColors.star,
+        background: ogColors.black,
+        color: ogColors.bone,
       }}
     >
-      <div style={{ display: "flex", fontSize: 28, letterSpacing: 6, color: ogColors.night300 }}>
+      <div style={{ display: "flex", fontSize: 28, letterSpacing: 6, color: ogColors.muted }}>
         {site.name.toUpperCase()}
       </div>
       <div
@@ -47,11 +47,11 @@ export default function OpengraphImage() {
         ))}
         <span style={{ display: "flex", whiteSpace: "pre" }}>
           {before}
-          <span style={{ color: ogColors.apricot, fontStyle: "italic" }}>{accent}</span>
+          <span style={{ color: ogColors.warm }}>{accent}</span>
           {after}
         </span>
       </div>
-      <div style={{ display: "flex", fontSize: 28, color: ogColors.night300 }}>
+      <div style={{ display: "flex", fontSize: 28, color: ogColors.muted }}>
         {site.tagline} · {site.location}
       </div>
     </div>,

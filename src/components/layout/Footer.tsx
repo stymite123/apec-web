@@ -4,7 +4,6 @@ import { Copy } from "@/components/dev/Todo";
 import { FooterWordmark } from "@/components/layout/FooterWordmark";
 import { LocalTime } from "@/components/ui/local-time";
 import { site } from "@/content/site";
-import { team } from "@/content/team";
 import { shouldRender } from "@/lib/todo";
 
 export function Footer() {
@@ -12,11 +11,11 @@ export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-night-950 text-night-300 defer-render [--defer-h:760px]">
-      <FooterWordmark text={site.shortName} />
+    <footer className="bg-night-950 text-night-300">
+      <FooterWordmark text={site.shortName} title={site.labels.footerTeam} />
 
       <div className="container-site grid gap-10 py-14 md:grid-cols-12">
-        <div className="space-y-2 md:col-span-4">
+        <div className="space-y-2 md:col-span-6">
           {shouldRender(site.expansion) && (
             <p className="max-w-sm text-lead text-star">
               <Copy value={site.expansion} />
@@ -38,24 +37,6 @@ export function Footer() {
               <li key={item.href}>
                 <Link href={item.href} className="transition-colors hover:text-apricot">
                   {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-labelledby="footer-team" className="md:col-span-3">
-          <h2 id="footer-team" className="type-ui text-[13px] text-star">
-            {site.labels.footerTeam}
-          </h2>
-          <ul className="mt-3 space-y-1.5">
-            {team.map((member) => (
-              <li key={member.slug}>
-                <Link
-                  href={`/team/${member.slug}`}
-                  className="transition-colors hover:text-apricot"
-                >
-                  {member.name}
                 </Link>
               </li>
             ))}

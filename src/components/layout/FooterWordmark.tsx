@@ -1,55 +1,36 @@
-"use client";
+import Link from "next/link";
 
-import { useRef } from "react";
+import { team } from "@/content/team";
 
-import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
-import { scrub } from "@/lib/motion";
-
-/**
- * Giant dim wordmark that fills star-white (with an apricot foot) as you reach the
- * bottom (brief §6.6 #8). The fill is revealed with two opposing translateY
- * transforms (no clip-path); fully filled with reduced motion or without JS.
- */
-export function FooterWordmark({ text }: { text: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: ref.current,
-              start: "top bottom",
-              end: "bottom bottom",
-              scrub,
-            },
-          })
-          .fromTo("[data-fill-mask]", { yPercent: 100 }, { yPercent: 0, ease: "none" }, 0)
-          .fromTo("[data-fill-text]", { yPercent: -100 }, { yPercent: 0, ease: "none" }, 0);
-      });
-      return () => mm.revert();
-    },
-    { scope: ref },
-  );
-
-  const word = "type-display block text-center text-[clamp(5rem,28vw,27rem)] leading-[1.1]";
-
+/** The end credits: who did what, then the studio's name across the full width. */
+export function FooterWordmark({ text, title }: { text: string; title: string }) {
   return (
-    <div ref={ref} aria-hidden className="overflow-hidden pt-16 select-none">
-      <div className="relative">
-        {/* Dim fill, not a stroke: the variable font's overlapping contours show through text-stroke. */}
-        <span className={`${word} text-night-800`}>{text}</span>
-        <div data-fill-mask className="absolute inset-0 overflow-hidden">
-          <span
-            data-fill-text
-            className={`${word} bg-[linear-gradient(180deg,var(--color-star)_0%,var(--color-night-300)_62%,var(--color-apricot)_100%)] bg-clip-text text-transparent`}
-          >
-            {text}
-          </span>
-        </div>
-      </div>
+    <div className="pt-28 md:pt-40">
+      <nav aria-label={title} className="container-site">
+        <ul className="grid gap-y-3 md:gap-y-1">
+          {team.map((member) => (
+            <li key={member.slug} className="read-word">
+              <Link
+                href={`/team/${member.slug}`}
+                className="group grid min-h-11 items-baseline gap-x-6 md:grid-cols-2"
+              >
+                <span className="text-[15px] text-grey-400 md:text-right md:text-[18px]">
+                  {member.role}
+                </span>
+                <span className="type-display text-[clamp(2.6rem,5.4vw,5.5rem)] leading-[0.95] text-star uppercase group-hover:underline">
+                  {member.name}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <p
+        aria-hidden
+        className="overflow-clip pt-24 text-center type-display text-[clamp(9rem,46vw,60rem)] leading-[0.78] text-star select-none"
+      >
+        {text}
+      </p>
     </div>
   );
 }

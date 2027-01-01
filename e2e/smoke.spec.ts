@@ -72,21 +72,53 @@ test("primary nav links jump to their sections", async ({ page }, testInfo) => {
   await expect(page.locator("#services")).toBeInViewport();
 });
 
-test("the opening plays with scrolling and never locks it", async ({ page }) => {
+test("the wall of five wakes whoever is pointed at, and can be stopped", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/");
+  const cards = page.locator("#team .team-card");
   const reduced = await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
-  if (!reduced) {
-    await page.evaluate(() => {
-      const intro = document.querySelector<HTMLElement>("[data-intro]")!;
-      window.scrollTo(0, intro.offsetHeight - window.innerHeight);
-    });
-    await expect(page.locator("[data-intro-line]").last()).toBeVisible();
+  if (reduced) {
+    await page.waitForTimeout(800);
+    expect(await page.locator("#team video[src]").count()).toBe(0);
+    await expect(page.getByRole("button", { name: "Play the films" })).toBeVisible();
+    return;
   }
-  await page.locator("#team").scrollIntoViewIfNeeded();
-  await expect(page.locator("#team")).toBeInViewport();
-  expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe("hidden");
+  // By itself the turn passes to the second person.
+  await expect(cards.nth(1)).toHaveAttribute("data-active", "true", { timeout: 9000 });
+  await cards.nth(3).locator("a").focus();
+  await expect(cards.nth(3)).toHaveAttribute("data-active", "true");
+  await expect(cards.nth(3).locator("video")).toHaveAttribute("src", /\.mp4$/);
+  await page.getByRole("button", { name: "Pause the films" }).click();
+  await page.waitForTimeout(5600);
+  await expect(page.getByRole("button", { name: "Play the films" })).toBeVisible();
+  const still = await page
+    .locator("#team video")
+    .evaluateAll((films) => films.every((film) => (film as HTMLVideoElement).paused));
+  expect(still).toBe(true);
+  await expect(page.locator('#team [data-active="true"]')).toHaveCount(1);
   expect(errors).toEqual([]);
+});
+
+test("each service fits inside its own screen", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-1440", "sets its own sizes");
+  for (const [width, height] of [
+    [1024, 768],
+    [1280, 720],
+    [1366, 768],
+    [1440, 900],
+    [1920, 1080],
+    [1080, 1793],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const spare = await page.locator(".chapter").evaluateAll((all) =>
+      all.map((el) => {
+        const link = el.querySelector("a")!;
+        return Math.round(el.getBoundingClientRect().bottom - link.getBoundingClientRect().bottom);
+      }),
+    );
+    expect(Math.min(...spare), `${width}x${height}: ${spare}`).toBeGreaterThanOrEqual(24);
+  }
 });
 
 test("controls are big enough to tap and text is big enough to read", async ({ page }) => {
@@ -218,20 +250,6 @@ test("links from the old site still arrive", async ({ page, request }) => {
   expect(old.headers().location).toBe("/");
 });
 
-test("without WebGL the opening is one still screen", async ({ page }) => {
-  await page.addInitScript(() => {
-    HTMLCanvasElement.prototype.getContext = () => null;
-  });
-  await page.goto("/");
-  const reduced = await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
-  test.skip(reduced, "already a still screen");
-  await page.mouse.wheel(0, 60);
-  await expect(page.locator("[data-intro][data-still]")).toBeAttached();
-  const box = await page.locator("[data-intro]").boundingBox();
-  expect(box!.height).toBeLessThan(page.viewportSize()!.height * 1.2);
-  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-});
-
 test("without scripts every step can be read and nothing is an empty scroll", async ({
   browser,
 }, testInfo) => {
@@ -242,8 +260,6 @@ test("without scripts every step can be read and nothing is an empty scroll", as
   });
   const page = await context.newPage();
   await page.goto("/");
-  const height = page.viewportSize()!.height;
-  expect((await page.locator("[data-intro]").boundingBox())!.height).toBeLessThan(height * 1.2);
   await page.locator("#process").scrollIntoViewIfNeeded();
   const tops = await page
     .locator("#process [data-step]")

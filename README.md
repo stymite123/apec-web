@@ -28,7 +28,7 @@ Optional settings go in `.env.local` (see `.env.example`); the site runs without
 | `src/components/sections/` | Home sections: Hero, FieldIntro (intro + phrases), TeamCards, Services, TaglineBand, Process, Contact |
 | `src/app/globals.css` | Colours, fonts, gradients, animations |
 | `public/brand/` | Logo layer + aura video for the hero |
-| `public/team/` | Team photos, cut-outs, dither layers, card backdrops |
+| `public/team/` | Team photos |
 | `references/originals/` | The original files we were given (photos, flyer, logo) |
 | `docs/` | Brief, decisions log, copy for review, performance notes |
 

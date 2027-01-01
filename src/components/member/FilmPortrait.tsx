@@ -112,7 +112,7 @@ export function FilmPortrait({
         type="button"
         onClick={toggle}
         aria-label={playing ? labels.pause : labels.play}
-        className="absolute top-[calc(64svh-4rem)] right-4 z-20 grid size-11 place-items-center rounded-full border border-white/20 bg-studio-950/50 text-white transition-colors duration-200 hover:bg-studio-950/80 wide:top-auto wide:right-12 wide:bottom-36"
+        className="absolute top-[calc(64svh-4rem)] right-4 z-20 grid size-11 place-items-center rounded-[4px] bg-studio-950/70 text-star transition-colors duration-200 hover:bg-studio-950/80 wide:top-auto wide:right-12 wide:bottom-36"
       >
         {playing ? (
           <PauseIcon aria-hidden className="size-4" />

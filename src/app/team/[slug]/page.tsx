@@ -20,9 +20,9 @@ import { SceneStage } from "@/components/showcase/SceneStage";
 import { LocalTime } from "@/components/ui/local-time";
 import { ShapeLink } from "@/components/ui/shape-link";
 import { SocialIcon } from "@/components/ui/social-links";
-import type { Accent } from "@/content/schema";
 import { site } from "@/content/site";
 import { callName, getMember, memberQuestions, socialName, team } from "@/content/team";
+import { accentVars } from "@/lib/accent";
 import { fillName, memberWhatsapp } from "@/lib/contact";
 import { profileGraph } from "@/lib/structured-data";
 import { cn } from "@/lib/utils";
@@ -48,18 +48,9 @@ export async function generateMetadata({ params }: PageProps<"/team/[slug]">): P
   };
 }
 
-/** One quiet colour per person, used for the small things only. */
-const ACCENT: Record<Accent, string> = {
-  silver: "var(--color-silver-300)",
-  brand: "var(--color-action-300)",
-  ice: "var(--color-dawn-300)",
-  cobalt: "var(--color-brand-300)",
-  wine: "var(--color-rose-300)",
-};
-
 function Heading({ id, children }: { id: string; children: ReactNode }) {
   return (
-    <h2 id={id} className="type-serif text-title text-balance">
+    <h2 id={id} className="type-serif text-title text-balance uppercase">
       {children}
     </h2>
   );
@@ -81,8 +72,7 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
   const place = team.indexOf(member);
   const beside = (step: number) =>
     `/team/${team[(place + step + team.length) % team.length]!.slug}`;
-  const quiet =
-    "inline-flex min-h-11 items-center gap-2 text-star/75 hover:text-star hover:underline";
+  const quiet = "inline-flex min-h-11 items-center gap-2 hover:underline";
   const fill = (template: string) => fillName(template, name);
 
   const facts = [
@@ -113,7 +103,7 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
   );
 
   return (
-    <article style={{ "--who": ACCENT[member.accent] } as CSSProperties}>
+    <article style={accentVars(member.accent)}>
       <JsonLd data={profileGraph(member)} />
       <MemberKeys previous={beside(-1)} next={beside(1)} />
 
@@ -130,13 +120,13 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
         <div className="relative z-10 container-site">
           <h1
             className={cn(
-              "type-serif text-star",
+              "type-serif text-star uppercase",
               // Long first names step down so they never reach the face.
               words.some((word) => word.length > 7)
-                ? "text-[clamp(4rem,min(9vw,17svh),9.5rem)]"
-                : "text-[clamp(4rem,min(11.5vw,21svh),12rem)]",
+                ? "text-[clamp(5.4rem,min(13.5vw,25svh),15rem)]"
+                : "text-[clamp(6.4rem,min(17vw,30svh),19rem)]",
               // After the size: a later text size would cancel it.
-              "leading-[0.86]",
+              "leading-[0.82]",
             )}
           >
             {[words.slice(0, -1).join(" "), words.at(-1)].map((part, i) => (
@@ -168,7 +158,7 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
           <div className="lg:col-span-4">
             <Heading id="about">{copy.about}</Heading>
           </div>
-          <p className="max-w-[36ch] type-serif text-[clamp(1.5rem,2.3vw,2.25rem)] leading-[1.35] tracking-[-0.015em] text-star/90 sm:max-w-[46ch] lg:col-span-8">
+          <p className="max-w-[36ch] text-[clamp(1.3rem,1.9vw,1.9rem)] leading-[1.42] font-medium tracking-[-0.01em] text-star/90 sm:max-w-[46ch] lg:col-span-8">
             {member.bio.split(" ").map((word, i) => (
               <span key={i} className="read-word">
                 {word}{" "}
@@ -181,7 +171,7 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
           <div className="container-site mt-20 md:mt-28">
             <ul aria-label={copy.ventures} className="grid gap-4 md:grid-cols-2">
               {member.ventures.map((venture) => (
-                <li key={venture.name} className="rounded-[16px] bg-studio-900 p-7 md:p-10">
+                <li key={venture.name} className="rounded-[4px] bg-studio-900 p-7 md:p-10">
                   <p className="flex flex-wrap items-center gap-x-3 text-[15px] text-(--who)">
                     {venture.role}
                     {venture.status && <span className="text-grey-400">{venture.status}</span>}
@@ -213,7 +203,7 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
       <p
         aria-hidden
         data-theme="mono"
-        className="overflow-clip bg-studio-950 pb-20 type-serif text-[clamp(4.5rem,15vw,13rem)] leading-none whitespace-nowrap text-(--who) select-none md:pb-28"
+        className="overflow-clip bg-studio-950 pb-20 type-serif text-[clamp(7rem,24vw,22rem)] leading-[0.9] whitespace-nowrap text-(--who) uppercase select-none md:pb-28"
       >
         <span className="pass-by inline-block">
           {member.capabilities.map((item) => item.title).join("  /  ")}
@@ -221,9 +211,9 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
       </p>
 
       <section
-        data-theme="paper"
+        data-theme="mono"
         aria-labelledby="capabilities"
-        className="bg-paper py-24 text-ink md:py-32"
+        className="bg-(--field) py-24 text-(--field-ink) md:py-32"
       >
         <div className="container-site">
           <Heading id="capabilities">{fill(copy.capabilities)}</Heading>
@@ -232,11 +222,11 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
               slug={member.service}
               className="[--z:0.44] min-[440px]:[--z:0.5] sm:[--z:0.74] md:[--z:0.9] lg:sticky lg:top-28 lg:col-span-7 lg:[--z:0.68] xl:[--z:0.9] 2xl:[--z:0.96]"
             />
-            <ul className="border-b border-ink/12 lg:col-span-5">
+            <ul className="border-b border-current/25 lg:col-span-5">
               {member.capabilities.map((item) => (
-                <li key={item.title} className="border-t border-ink/12 py-6">
+                <li key={item.title} className="border-t border-current/25 py-6">
                   <h3 className="text-[21px] font-semibold tracking-[-0.015em]">{item.title}</h3>
-                  <p className="mt-2 max-w-[48ch] leading-[1.6] text-ink-600">{item.summary}</p>
+                  <p className="mt-2 max-w-[48ch] leading-[1.6]">{item.summary}</p>
                 </li>
               ))}
             </ul>
@@ -371,18 +361,18 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
 
       <section
         id="contact"
-        data-theme="night"
+        data-theme="mono"
         aria-labelledby="contact-title"
-        className="bg-[radial-gradient(ellipse_at_95%_80%,rgb(72_20_35/0.6),transparent_60%),linear-gradient(135deg,var(--color-night-900),var(--color-oxblood-900))] py-28 text-star md:py-36"
+        className="bg-(--field) py-28 text-(--field-ink) [--on-solid:var(--field)] [--solid:var(--field-ink)] md:py-36"
       >
         <div className="container-site">
           <h2
             id="contact-title"
-            className="max-w-[13ch] type-serif text-display leading-[0.94] text-balance"
+            className="max-w-[13ch] type-serif text-display leading-[0.84] text-balance uppercase"
           >
             {fill(copy.ctaTitle)}
           </h2>
-          <p className="mt-8 text-lead text-star/75">{fill(copy.ctaIntro)}</p>
+          <p className="mt-8 text-lead">{fill(copy.ctaIntro)}</p>
           <p className="mt-2 type-serif text-[clamp(1.9rem,4vw,3.4rem)] tabular-nums">
             <a href={`tel:+${member.whatsapp}`} className="hover:underline">
               {member.phone}
@@ -407,7 +397,7 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
               className={quiet}
             />
           </div>
-          <p className="mt-6 min-h-6 text-[15px] text-star/60">
+          <p className="mt-6 min-h-6 text-[15px]">
             <LocalTime template={copy.localTime} />
           </p>
         </div>
@@ -425,7 +415,7 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
               <li key={other.slug}>
                 <Link href={`/team/${other.slug}`} className="group block">
                   <ViewTransition name={`person-${other.slug}`} share="person" default="none">
-                    <span className="relative block aspect-4/5 overflow-hidden rounded-[10px] bg-studio-900">
+                    <span className="relative block aspect-4/5 overflow-hidden rounded-[4px] bg-studio-900">
                       <Image
                         src={other.portrait.src}
                         alt={other.portrait.alt}

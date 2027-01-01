@@ -5,7 +5,8 @@ import { ImageResponse } from "next/og";
 
 import { site } from "@/content/site";
 import { getMember, team } from "@/content/team";
-import { ogAccent, ogColors, ogSize } from "@/lib/og";
+import { COLOURS } from "@/lib/accent";
+import { ogSize } from "@/lib/og";
 import { isTodo } from "@/lib/todo";
 
 export const size = ogSize;
@@ -21,6 +22,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
   const member = getMember((await params).slug);
   if (!member) return new Response("Not found", { status: 404 });
 
+  const { field, ink } = COLOURS[member.accent];
   const portrait = member.portrait
     ? `data:image/jpeg;base64,${(await readFile(join(process.cwd(), "public", member.portrait.src))).toString("base64")}`
     : null;
@@ -31,8 +33,8 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
         width: "100%",
         height: "100%",
         display: "flex",
-        background: ogColors.night950,
-        color: ogColors.star,
+        background: field,
+        color: ink,
       }}
     >
       <div style={{ display: "flex", width: 470, height: "100%", position: "relative" }}>
@@ -53,7 +55,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
             left: 0,
             right: 0,
             height: 6,
-            background: ogAccent[member.accent],
+            background: field,
           }}
         />
       </div>
@@ -66,7 +68,7 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
           flex: 1,
         }}
       >
-        <div style={{ display: "flex", fontSize: 24, letterSpacing: 5, color: ogColors.night300 }}>
+        <div style={{ display: "flex", fontSize: 24, letterSpacing: 5 }}>
           {`0${member.order} / 0${team.length} — ${site.name.toUpperCase()}`}
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
@@ -81,11 +83,9 @@ export default async function OpengraphImage({ params }: { params: Promise<{ slu
           >
             {member.name}
           </div>
-          <div style={{ display: "flex", fontSize: 36, color: ogColors.brand300 }}>
-            {member.role}
-          </div>
+          <div style={{ display: "flex", fontSize: 36 }}>{member.role}</div>
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: ogColors.night300 }}>
+        <div style={{ display: "flex", fontSize: 26 }}>
           {isTodo(member.headline) ? site.tagline : member.headline}
         </div>
       </div>

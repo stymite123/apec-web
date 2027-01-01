@@ -27,7 +27,7 @@ const wordCount = (min: number, max: number) =>
     { message: `must be ${min}–${max} words` },
   );
 
-export const accentSchema = z.enum(["silver", "brand", "ice", "cobalt", "wine"]);
+export const accentSchema = z.enum(["amber", "wine", "red", "cobalt", "green"]);
 export const socialPlatformSchema = z.enum(["instagram", "github", "linkedin", "website"]);
 
 const experienceSchema = z.object({

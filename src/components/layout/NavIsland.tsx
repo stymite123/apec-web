@@ -40,7 +40,6 @@ export function NavIsland({
   const linkRow = useRef<HTMLDivElement>(null);
   const [theme, setTheme] = useState("night");
   const [active, setActive] = useState<string | null>(null);
-  const [compact, setCompact] = useState(false);
 
   // Section positions are measured once (and again whenever the page changes size);
   // each scroll frame then only compares numbers — no layout reads while scrolling.
@@ -63,7 +62,7 @@ export function NavIsland({
       });
     };
     const within = (s: Span, y: number) => s.top <= y && s.bottom > y;
-    let last = { theme: "", active: "", compact: false };
+    let last = { theme: "", active: "" };
     let frame = 0;
     const read = () => {
       frame = 0;
@@ -73,11 +72,9 @@ export function NavIsland({
       let reading = "";
       const middle = y + window.innerHeight * 0.55;
       for (const s of sections) if (within(s.span, middle)) reading = s.id;
-      const compactNow = y > 48;
       if (theme !== last.theme) setTheme(theme);
       if (reading !== last.active) setActive(reading || null);
-      if (compactNow !== last.compact) setCompact(compactNow);
-      last = { theme, active: reading, compact: compactNow };
+      last = { theme, active: reading };
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(read);
@@ -136,26 +133,15 @@ export function NavIsland({
   const ctaCurrent = active === sectionId(cta.href);
 
   return (
-    <header
-      ref={header}
-      id="site-header"
-      data-theme={theme}
-      className="pointer-events-none fixed inset-x-0 top-0 z-40 flex justify-center px-3 pt-3 md:pt-4"
-    >
-      <div
-        className={cn(
-          "nav-in pointer-events-auto relative flex w-full items-center gap-1 pr-1.5 pl-4 transition-[height,gap] duration-300 ease-out-expo md:w-auto",
-          compact ? "h-13 md:gap-2" : "h-14 md:gap-4",
-        )}
-      >
-        <span aria-hidden className="nav-shape" />
-
+    <header ref={header} id="site-header" data-theme={theme} className="fixed inset-x-0 top-0 z-40">
+      <span aria-hidden className="nav-shape" />
+      <div className="nav-in relative container-site flex h-(--nav-height) items-center gap-1 md:gap-4">
         <Link href="/" className="nav-text relative flex h-11 items-center gap-2.5 pr-2">
           {mark}
           <span className="type-ui text-[15px] whitespace-nowrap">{brand}</span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden md:block">
+        <nav aria-label="Primary" className="ml-auto hidden md:block">
           <div ref={linkRow} className="relative">
             <span
               ref={indicator}
@@ -192,8 +178,8 @@ export function NavIsland({
           <span
             aria-hidden
             className={cn(
-              "nav-cta-shape rounded-full transition-[background-color,box-shadow] duration-200 group-hover:bg-action-700",
-              ctaCurrent && "shadow-[0_0_0_2px_var(--nav-bg),0_0_0_3.5px_var(--nav-cta)]",
+              "nav-cta-shape transition-opacity duration-200 group-hover:opacity-85",
+              ctaCurrent && "shadow-[0_0_0_2px_var(--color-night-950),0_0_0_3.5px_var(--nav-cta)]",
             )}
           />
           <span className="relative type-ui text-[14px]" style={{ color: "var(--nav-cta-fg)" }}>

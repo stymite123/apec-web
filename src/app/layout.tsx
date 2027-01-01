@@ -11,7 +11,7 @@ import { reportTodosAtBuild } from "@/lib/todo-report";
 import { cn } from "@/lib/utils";
 import { GsapRegister } from "@/providers/GsapRegister";
 
-import { archivo, jetbrainsMono, newsreader } from "./fonts";
+import { archivo, jetbrainsMono, poster } from "./fonts";
 import "./globals.css";
 
 const defaultTitle = site.title;
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={cn("dark", newsreader.variable, archivo.variable, jetbrainsMono.variable)}
+      className={cn("dark", poster.variable, archivo.variable, jetbrainsMono.variable)}
     >
       <body>
         <SkipLink label={site.labels.skipLink} />

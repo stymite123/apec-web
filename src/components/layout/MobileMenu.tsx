@@ -49,7 +49,7 @@ export function MobileMenu({ links, cta, profiles, labels }: MobileMenuProps) {
                 <Link
                   href={link.href}
                   onClick={close}
-                  className="block py-2 type-ui text-[clamp(2rem,9vw,2.75rem)] leading-[1.1] tracking-[-0.02em] text-star transition-colors duration-200 hover:text-action-300"
+                  className="block py-1 type-display text-[clamp(3.5rem,18vw,5.5rem)] leading-[0.95] text-star uppercase transition-colors duration-200 hover:text-action-300"
                 >
                   {link.label}
                 </Link>
@@ -63,9 +63,9 @@ export function MobileMenu({ links, cta, profiles, labels }: MobileMenuProps) {
           >
             <span
               aria-hidden
-              className="absolute inset-0 rounded-full bg-action-600 transition-colors duration-200 group-hover:bg-action-700"
+              className="absolute inset-0 rounded-[4px] bg-action-600 transition-colors duration-200 group-hover:bg-action-700"
             />
-            <span className="relative type-ui text-base text-white">{cta.label}</span>
+            <span className="relative type-ui text-base text-ink">{cta.label}</span>
           </Link>
         </nav>
       </SheetContent>

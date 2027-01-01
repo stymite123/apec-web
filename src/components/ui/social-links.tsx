@@ -31,7 +31,7 @@ export function SocialIcon({
 export function SocialLinks({ member, className }: { member: Member; className?: string }) {
   const name = callName(member);
   const button =
-    "grid size-11 place-items-center rounded-full border border-white/15 text-grey-300 transition-colors duration-200 hover:border-white/40 hover:text-white";
+    "grid size-11 place-items-center rounded-[4px] border border-current/25 transition-colors duration-200 hover:border-current";
   return (
     <ul className={cn("flex gap-2", className)}>
       <li>

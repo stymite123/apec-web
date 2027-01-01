@@ -10,7 +10,7 @@ export function Nav() {
   return (
     <NavIsland
       brand={site.name}
-      mark={<TemporaryApexMark className="w-6" />}
+      mark={<TemporaryApexMark className="w-6 text-star" color="currentColor" />}
       links={site.nav}
       cta={site.cta}
       profiles={profiles}

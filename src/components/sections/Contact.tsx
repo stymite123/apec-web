@@ -19,19 +19,19 @@ export function Contact() {
   return (
     <section
       id={copy.id}
-      data-theme="night"
+      data-theme="paper"
       aria-labelledby={`${copy.id}-title`}
-      className="relative overflow-hidden bg-[radial-gradient(ellipse_at_95%_80%,rgb(72_20_35/0.6),transparent_60%),linear-gradient(135deg,var(--color-night-900),var(--color-oxblood-900))]"
+      className="relative bg-star text-ink [--on-solid:var(--color-star)] [--solid:var(--color-ink)]"
     >
       <div className="container-site grid gap-16 py-28 lg:grid-cols-12 lg:gap-12 lg:py-36">
         <div className="lg:col-span-7">
           <h2
             id={`${copy.id}-title`}
-            className="max-w-[11ch] type-serif text-display leading-[0.94] text-star"
+            className="max-w-[11ch] type-serif text-display leading-[0.84] uppercase"
           >
             {copy.title}
           </h2>
-          <p className="mt-8 max-w-[40ch] text-lead text-star/75">{copy.intro}</p>
+          <p className="mt-8 max-w-[40ch] text-lead text-ink-600">{copy.intro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <ShapeLink href={whatsappHref(copy.whatsappMessage)} external>
               <MessageCircleIcon aria-hidden className="size-4.5" />
@@ -44,8 +44,8 @@ export function Contact() {
           </div>
           <dl className="mt-10 flex flex-wrap gap-x-12 gap-y-5">
             <div>
-              <dt className="text-[14px] text-star/60">{copy.emailTerm}</dt>
-              <dd className="text-[17px] text-star">
+              <dt className="text-[14px] text-ink-600">{copy.emailTerm}</dt>
+              <dd className="text-[17px]">
                 <a
                   href={`mailto:${email}`}
                   className="inline-flex min-h-11 items-center break-all hover:underline"
@@ -55,8 +55,8 @@ export function Contact() {
               </dd>
             </div>
             <div>
-              <dt className="text-[14px] text-star/60">{copy.phoneTerm}</dt>
-              <dd className="text-[17px] text-star tabular-nums">
+              <dt className="text-[14px] text-ink-600">{copy.phoneTerm}</dt>
+              <dd className="text-[17px] tabular-nums">
                 <a
                   href={`tel:+${whatsapp}`}
                   className="inline-flex min-h-11 items-center hover:underline"
@@ -69,18 +69,18 @@ export function Contact() {
         </div>
 
         <div className="lg:col-span-5 lg:pt-4">
-          <h3 className="text-[17px] font-medium text-star/75">{copy.peopleTitle}</h3>
-          <ul className="mt-5 border-b border-white/12">
+          <h3 className="text-[17px] font-medium text-ink-600">{copy.peopleTitle}</h3>
+          <ul className="mt-5 border-b border-ink/20">
             {team.map((member) => (
               <li
                 key={member.slug}
-                className="flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-white/12 py-4"
+                className="flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-ink/20 py-4"
               >
                 <Link
                   href={`/team/${member.slug}`}
                   className="group flex min-w-0 flex-1 basis-52 items-center gap-4"
                 >
-                  <span className="relative size-14 shrink-0 overflow-hidden rounded-full bg-studio-900">
+                  <span className="relative size-14 shrink-0 overflow-hidden rounded-[4px] bg-studio-900">
                     <Image
                       src={member.portrait.src}
                       alt=""
@@ -90,10 +90,10 @@ export function Contact() {
                     />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[17px] font-medium text-star group-hover:underline">
+                    <span className="block text-[17px] font-medium group-hover:underline">
                       {member.name}
                     </span>
-                    <span className="mt-0.5 block text-[14px] text-star/60">{member.role}</span>
+                    <span className="mt-0.5 block text-[14px] text-ink-600">{member.role}</span>
                   </span>
                 </Link>
                 <SocialLinks member={member} />
