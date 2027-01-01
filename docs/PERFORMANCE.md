@@ -35,3 +35,6 @@ Production build, local `next start`, phone preset with simulated throttling, 3 
 Accessibility 96, best practices 100, SEO 100, CLS 0 on all pages. The 3D chunk no longer runs before first touch, first scroll or 3.5 s after load. The simulated LCP (the opening still / the portrait still) is still about 5 s: its real, observed paint is about 0.5 s, and the model delays it behind about 315 KB of preloaded Newsreader font files. Not preloading them was measured worse (FCP 2.7 s). A smaller Newsreader file (no optical-size axis) would remove most of that cost but changes the type design.
 
 **After the Codex review (2027-01-01).** Newsreader pinned to its one used cut (279 KB → 45 KB), same phone preset: home 84, 85 and 86 (LCP 4.3-4.6 s), Mustafa, Hamad, Faizyab and Abdur Rahman 89 (LCP 3.7 s), Huzaifa 86 (LCP 4.2 s). The site live on `main` the same night: home 38 (LCP 7.2 s, TBT 3.5 s), one run over the network. Accessibility 96 (the decorative footer wordmark's contrast), best practices 100, SEO 100. Still under the target of 90 / 2.5 s LCP. The member stills are 20-50 KB, so a smaller `sizes` would not move this.
+
+**Cinema look (2027-01-01, 60417d0).** Same phone preset: home 86 (LCP 4.1 s), Hamad 91 (3.4 s), Huzaifa 90
+(3.6 s). Accessibility 100 (was 96), best practices 100, SEO 100, CLS 0. The 3D library is gone.

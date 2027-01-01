@@ -81,6 +81,7 @@ test("the wall of five wakes whoever is pointed at, and can be stopped", async (
     await page.waitForTimeout(800);
     expect(await page.locator("#team video[src]").count()).toBe(0);
     await expect(page.getByRole("button", { name: "Play the films" })).toBeVisible();
+    await expect(page.locator(".chapter").first()).not.toHaveCSS("position", "sticky");
     return;
   }
   // By itself the turn passes to the second person.
@@ -92,6 +93,11 @@ test("the wall of five wakes whoever is pointed at, and can be stopped", async (
     // A passing pointer does not take the wall away from the keyboard.
     await cards.nth(1).hover();
     await expect(cards.nth(1)).toHaveAttribute("data-active", "true");
+    // And the keyboard takes over from a parked pointer.
+    await cards.nth(2).locator("a").focus();
+    await expect(cards.nth(2)).toHaveAttribute("data-active", "true");
+    await cards.nth(3).locator("a").focus();
+    await cards.nth(1).hover();
     await page.mouse.move(5, 5);
     await expect(cards.nth(3)).toHaveAttribute("data-active", "true");
   }

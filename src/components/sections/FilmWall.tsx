@@ -118,6 +118,7 @@ export function FilmWall({
                 setTurn(i);
               }}
               onFocus={() => {
+                setPointed(null);
                 setFocused(i);
                 setTurn(i);
               }}
