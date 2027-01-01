@@ -15,7 +15,7 @@ export function Opening() {
       <section
         data-theme="mono"
         aria-labelledby="hero-title"
-        className="grid grid-rows-[auto_1fr] bg-night-950 wide:h-[calc(100svh-var(--nav-height))] wide:min-h-[620px] md:tall:h-[calc(100svh-var(--nav-height))]"
+        className="grid grid-rows-[auto_1fr] bg-night-950 wide:h-[calc(100svh-var(--nav-height))] wide:min-h-[620px] md:tall:min-h-[calc(100svh-var(--nav-height))]"
       >
         <div className="container-site grid items-end gap-x-12 gap-y-6 pt-6 pb-6 wide:grid-cols-[1fr_auto] wide:pt-8">
           <h1
@@ -67,7 +67,7 @@ export function Opening() {
           {manifesto.lines.map((line) => (
             <p
               key={line}
-              className="read-word type-display text-[clamp(3.4rem,13.4vw,15rem)] leading-[0.9] text-star uppercase"
+              className="read-word type-display text-[clamp(3.4rem,13.4vw,15rem)] leading-[0.9] text-star uppercase [--dim:0.42]"
             >
               {line}
             </p>

@@ -88,6 +88,18 @@ test("the wall of five wakes whoever is pointed at, and can be stopped", async (
   await cards.nth(3).locator("a").focus();
   await expect(cards.nth(3)).toHaveAttribute("data-active", "true");
   await expect(cards.nth(3).locator("video")).toHaveAttribute("src", /\.mp4$/);
+  if (await page.evaluate(() => matchMedia("(hover: hover)").matches)) {
+    // A passing pointer does not take the wall away from the keyboard.
+    await cards.nth(1).hover();
+    await expect(cards.nth(1)).toHaveAttribute("data-active", "true");
+    await page.mouse.move(5, 5);
+    await expect(cards.nth(3)).toHaveAttribute("data-active", "true");
+  }
+  // Asking for less motion while the page is open stops it.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.getByRole("button", { name: "Play the films" })).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.getByRole("button", { name: "Play the films" }).click();
   await page.getByRole("button", { name: "Pause the films" }).click();
   await page.waitForTimeout(5600);
   await expect(page.getByRole("button", { name: "Play the films" })).toBeVisible();
@@ -108,6 +120,9 @@ test("each service fits inside its own screen", async ({ page }, testInfo) => {
     [1440, 900],
     [1920, 1080],
     [1080, 1793],
+    [768, 800],
+    [820, 1024],
+    [1024, 1366],
   ] as const) {
     await page.setViewportSize({ width, height });
     await page.goto("/");
@@ -118,7 +133,35 @@ test("each service fits inside its own screen", async ({ page }, testInfo) => {
       }),
     );
     expect(Math.min(...spare), `${width}x${height}: ${spare}`).toBeGreaterThanOrEqual(24);
+    // The wall stays inside the first section.
+    const spill = await page.locator("#team").evaluate((wall) => {
+      const last = wall.lastElementChild!.getBoundingClientRect().bottom;
+      return last - wall.closest("section")!.getBoundingClientRect().bottom;
+    });
+    expect(spill, `${width}x${height}`).toBeLessThanOrEqual(1);
   }
+});
+
+test("the smallest phone shows every whole name, and the menu reaches Contact", async ({
+  page,
+}, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile-390", "sets its own sizes");
+  await page.setViewportSize({ width: 320, height: 568 });
+  for (const [slug] of PEOPLE) {
+    await page.goto(`/team/${slug}`);
+    const right = await page.getByRole("heading", { level: 1 }).evaluate((h1) => {
+      const range = document.createRange();
+      range.selectNodeContents(h1);
+      return Math.max(...[...range.getClientRects()].map((r) => r.right));
+    });
+    expect(right, slug).toBeLessThanOrEqual(320);
+  }
+  await page.setViewportSize({ width: 667, height: 375 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open menu" }).click();
+  const contact = page.getByRole("dialog").getByRole("link", { name: "Contact" }).last();
+  await contact.scrollIntoViewIfNeeded();
+  await expect(contact).toBeInViewport();
 });
 
 test("controls are big enough to tap and text is big enough to read", async ({ page }) => {

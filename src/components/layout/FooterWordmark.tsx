@@ -14,7 +14,7 @@ export function FooterWordmark({ text, title }: { text: string; title: string })
                 href={`/team/${member.slug}`}
                 className="group grid min-h-11 items-baseline gap-x-6 md:grid-cols-2"
               >
-                <span className="text-[15px] text-grey-400 md:text-right md:text-[18px]">
+                <span className="text-[15px] text-grey-300 md:text-right md:text-[18px]">
                   {member.role}
                 </span>
                 <span className="type-display text-[clamp(2.6rem,5.4vw,5.5rem)] leading-[0.95] text-star uppercase group-hover:underline">

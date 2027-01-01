@@ -34,43 +34,67 @@ export function FilmWall({
   labels: { play: string; pause: string };
 }) {
   const wall = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
+  const [turn, setTurn] = useState(0);
+  const [pointed, setPointed] = useState<number | null>(null);
+  const [focused, setFocused] = useState<number | null>(null);
   const [running, setRunning] = useState(false);
-  const [held, setHeld] = useState(false);
-  const [visible, setVisible] = useState(true);
+  const [onScreen, setOnScreen] = useState<number[]>([]);
+  const active = pointed ?? focused ?? turn;
+  const held = pointed !== null || focused !== null;
 
   // Starts once the page has loaded, so the films never compete with the first paint.
   useEffect(() => {
-    const quiet =
-      matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (quiet) return;
-    const start = () => setRunning(true);
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const start = () => {
+      const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+      if (!still.matches && !saving) setRunning(true);
+    };
+    const stop = () => still.matches && setRunning(false);
     if (document.readyState === "complete") start();
     else addEventListener("load", start, { once: true });
-    return () => removeEventListener("load", start);
+    still.addEventListener("change", stop);
+    return () => {
+      removeEventListener("load", start);
+      still.removeEventListener("change", stop);
+    };
+  }, []);
+
+  // On a phone the wall is taller than the screen: only the people in view take turns.
+  useEffect(() => {
+    const cards = [...wall.current!.querySelectorAll("li")];
+    const seen = new Set<number>();
+    const watch = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const i = cards.indexOf(entry.target as HTMLLIElement);
+          if (entry.isIntersecting) seen.add(i);
+          else seen.delete(i);
+        }
+        setOnScreen([...seen].sort());
+      },
+      { threshold: 0.25 },
+    );
+    cards.forEach((card) => watch.observe(card));
+    return () => watch.disconnect();
   }, []);
 
   useEffect(() => {
-    const seen = new IntersectionObserver(([entry]) => setVisible(!!entry?.isIntersecting));
-    if (wall.current) seen.observe(wall.current);
-    return () => seen.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (!running || held || !visible) return;
-    const id = setInterval(() => setActive((now) => (now + 1) % slats.length), TURN);
+    if (!running || held || !onScreen.length) return;
+    const id = setInterval(
+      () => setTurn((now) => onScreen.find((i) => i > now) ?? onScreen[0]!),
+      TURN,
+    );
     return () => clearInterval(id);
-  }, [running, held, visible, slats.length]);
+  }, [running, held, onScreen]);
 
   useEffect(() => {
     wall.current?.querySelectorAll("video").forEach((film, i) => {
-      if (!running || !visible || i !== active) return film.pause();
+      if (!running || i !== active || !onScreen.includes(i)) return film.pause();
       if (!film.src) film.src = slats[i]!.video;
       film.playbackRate = 0.85;
       film.play().catch(() => {});
     });
-  }, [active, running, visible, slats]);
+  }, [active, running, onScreen, slats]);
 
   return (
     <div ref={wall} className="relative min-h-0">
@@ -78,22 +102,25 @@ export function FilmWall({
         id={id}
         aria-label={label}
         className="film-wall"
-        onPointerLeave={() => setHeld(false)}
-        onBlur={() => setHeld(false)}
+        onPointerLeave={() => setPointed(null)}
+        onBlur={() => setFocused(null)}
       >
         {slats.map((slat, i) => {
-          const wake = () => {
-            setHeld(true);
-            setActive(i);
-          };
           return (
             <li
               key={slat.slug}
               className="team-card film-slat"
               data-active={i === active}
               style={slat.style}
-              onPointerEnter={(event) => event.pointerType !== "touch" && wake()}
-              onFocus={wake}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "touch") return;
+                setPointed(i);
+                setTurn(i);
+              }}
+              onFocus={() => {
+                setFocused(i);
+                setTurn(i);
+              }}
             >
               <Link href={`/team/${slat.slug}`} className="absolute inset-0 block">
                 <ViewTransition name={`person-${slat.slug}`} share="person" default="none">

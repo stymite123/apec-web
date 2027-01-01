@@ -38,7 +38,7 @@ export function MobileMenu({ links, cta, profiles, labels }: MobileMenuProps) {
       </SheetTrigger>
       <SheetContent
         side="right"
-        className="w-full border-night-700 bg-night-950 sm:max-w-sm"
+        className="w-full overflow-y-auto border-night-700 bg-night-950 sm:max-w-sm"
         aria-describedby={undefined}
       >
         <SheetTitle className="sr-only">{labels.menuTitle}</SheetTitle>

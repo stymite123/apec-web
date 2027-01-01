@@ -175,7 +175,7 @@
   --popover: var(--color-night-950);
   --popover-foreground: var(--color-star);
   --primary: var(--color-action-600);
-  --primary-foreground: #ffffff;
+  --primary-foreground: var(--color-ink);
   --secondary: var(--color-night-700);
   --secondary-foreground: var(--color-star);
   --muted: var(--color-night-800);
@@ -497,7 +497,9 @@
     --fit-h: 0.47;
   }
 }
-@media (min-width: 768px) and (min-height: 720px) {
+/* Only where a whole chapter fits: side by side, or stacked on a really tall screen. */
+@media (min-width: 768px) and (min-height: 720px) and (min-aspect-ratio: 1/1),
+  (min-width: 768px) and (min-height: 1600px) and (max-aspect-ratio: 2/3) {
   .chapter {
     position: sticky;
     top: var(--nav-height);
@@ -576,9 +578,10 @@
     filter: brightness(0.35);
   }
 }
+/* Dimmed text must still pass contrast, so only the huge lines (--dim) go darker. */
 @keyframes read-word {
   from {
-    opacity: 0.5;
+    opacity: var(--dim, 0.75);
   }
 }
 @keyframes pass-by {
@@ -774,7 +777,7 @@
 
   ::selection {
     background: var(--color-action-600);
-    color: #ffffff;
+    color: var(--color-ink);
   }
 
   :focus-visible {

@@ -3,8 +3,8 @@
 Portfolio site for **APEC Digital** — Agency for Professionals, Experienced & Creatives.
 Next.js 16 (App Router) · Tailwind CSS 4 · GSAP · TypeScript.
 
-All fonts are free (Google Fonts, OFL): Newsreader, Unbounded, Geist, Geist Mono and
-Instrument Serif. Team photos and the APEC logo belong to APEC Digital.
+All fonts are free (OFL): Archivo and JetBrains Mono. Team photos and the APEC logo belong
+to APEC Digital.
 
 ## Run it locally
 

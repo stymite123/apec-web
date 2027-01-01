@@ -123,8 +123,8 @@ export default async function MemberPage({ params }: PageProps<"/team/[slug]">) 
               "type-serif text-star uppercase",
               // Long first names step down so they never reach the face.
               words.some((word) => word.length > 7)
-                ? "text-[clamp(5.4rem,min(13.5vw,25svh),15rem)]"
-                : "text-[clamp(6.4rem,min(17vw,30svh),19rem)]",
+                ? "text-[clamp(min(5.4rem,20vw),min(13.5vw,25svh),15rem)]"
+                : "text-[clamp(min(6.4rem,23vw),min(17vw,30svh),19rem)]",
               // After the size: a later text size would cancel it.
               "leading-[0.82]",
             )}
